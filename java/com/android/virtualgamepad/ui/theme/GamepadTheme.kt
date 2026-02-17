@@ -18,10 +18,8 @@ package com.android.virtualgamepad.ui.theme
 
 import android.annotation.DrawableRes
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.sp
 import com.android.virtualgamepad.R
 import com.android.virtualgamepad.model.GameButtonType
-import kotlin.math.sqrt
 
 enum class GamepadSize {
     LARGE,
@@ -46,137 +44,85 @@ class GamepadTheme(
     val size: GamepadSize = GamepadSize.MEDIUM,
     val style: GamepadStyle = GamepadStyle.INLINE,
     val colorTheme: GamepadColorTheme = GamepadColorTheme.LIGHT,
-    val screenWithDp: Int = sizeBase,
 ) {
 
     fun copy(
         size: GamepadSize = this.size,
         style: GamepadStyle = this.style,
         colorTheme: GamepadColorTheme = this.colorTheme,
-        screenWithDp: Int = this.screenWithDp,
-    ): GamepadTheme = GamepadTheme(size, style, colorTheme, screenWithDp)
+    ): GamepadTheme = GamepadTheme(size, style, colorTheme)
 
     // The design is based the width of 883dp. If the width is smaller, UI needs to be scaled.
-    private fun Int.adjust(): Int {
-        if (screenWithDp >= sizeBase) return this
-        return this * screenWithDp / sizeBase
+    private fun Int.adjust(screenWidthDp: Int): Int {
+        if (screenWidthDp >= sizeBase) return this
+        return this * screenWidthDp / sizeBase
     }
 
-    private fun Float.adjust(): Float {
-        if (screenWithDp >= sizeBase) return this
-        return this * screenWithDp / sizeBase
+    private fun Float.adjust(screenWidthDp: Int): Float {
+        if (screenWidthDp >= sizeBase) return this
+        return this * screenWidthDp / sizeBase
     }
 
-    private fun IntOffset.adjust(): IntOffset {
-        if (screenWithDp >= sizeBase) return this
-        return this * screenWithDp.toFloat() / sizeBase.toFloat()
+    private fun IntOffset.adjust(screenWidthDp: Int): IntOffset {
+        if (screenWidthDp >= sizeBase) return this
+        return this * screenWidthDp.toFloat() / sizeBase.toFloat()
     }
 
-    val roundButtonSize =
+    fun getRoundButtonSize(screenWidthDp: Int) =
         when (size) {
             GamepadSize.LARGE -> 70
-            GamepadSize.MEDIUM -> 54
-            GamepadSize.SMALL -> 52
-        }.adjust()
+            GamepadSize.MEDIUM -> 60
+            GamepadSize.SMALL -> 56
+        }.adjust(screenWidthDp)
 
-    val squareButtonSize =
+    fun getLeftRightSpacerWidth() = 32
+
+    fun getFunctionButtonWidth(screenWidthDp: Int) =
         when (size) {
-            GamepadSize.LARGE -> 70
-            GamepadSize.MEDIUM -> 66
-            GamepadSize.SMALL -> 64
-        }.adjust()
+            GamepadSize.LARGE -> 72
+            GamepadSize.MEDIUM -> 72
+            GamepadSize.SMALL -> 72
+        }.adjust(screenWidthDp)
 
-    val functionButtonWidth =
+    fun getFunctionButtonHeight(screenWidthDp: Int) =
         when (size) {
-            GamepadSize.LARGE -> 68
-            GamepadSize.MEDIUM -> 68
-            GamepadSize.SMALL -> 68
-        }.adjust()
+            GamepadSize.LARGE -> 48
+            GamepadSize.MEDIUM -> 48
+            GamepadSize.SMALL -> 48
+        }.adjust(screenWidthDp)
 
-    val functionButtonHeight =
-        when (size) {
-            GamepadSize.LARGE -> 34
-            GamepadSize.MEDIUM -> 34
-            GamepadSize.SMALL -> 34
-        }.adjust()
-
-    val offsetFunctionButtons =
+    fun getOffsetFunctionButtons(screenWidthDp: Int) =
         when (size) {
             GamepadSize.LARGE -> IntOffset(x = 295, y = 44)
             GamepadSize.MEDIUM -> IntOffset(x = 295, y = 44)
             GamepadSize.SMALL -> IntOffset(x = 295, y = 54)
-        }.adjust()
+        }.adjust(screenWidthDp)
 
-    val fourButtonBoxSize =
+    fun getJoystickBox(screenWidthDp: Int) =
         when (size) {
-            GamepadSize.LARGE -> IntOffset(x = 189, y = 208)
-            GamepadSize.MEDIUM -> IntOffset(x = 153, y = 152)
-            GamepadSize.SMALL -> IntOffset(x = 151, y = 150)
-        }.adjust()
-
-    val shoulderButtonBox =
-        when (size) {
-            // These are calculated based on the spacing between shoulder buttons
-            GamepadSize.LARGE -> 70 * sqrt(2f) + 59
-            GamepadSize.MEDIUM -> 66 * sqrt(2f) + 50
-            GamepadSize.SMALL -> 64 * sqrt(2f) + 50
-        }.adjust()
-
-    val joystickBox =
-        when (size) {
-            GamepadSize.LARGE -> 161
+            GamepadSize.LARGE -> 156
             GamepadSize.MEDIUM -> 156
             GamepadSize.SMALL -> 156
-        }.adjust()
+        }
 
-    val joystickOuterRingSize =
-        when (size) {
-            GamepadSize.LARGE -> 93
-            GamepadSize.MEDIUM -> 88
-            GamepadSize.SMALL -> 88
-        }.adjust()
-
-    val joystickInnerRingSize =
-        when (size) {
-            GamepadSize.LARGE -> 78
-            GamepadSize.MEDIUM -> 73
-            GamepadSize.SMALL -> 73
-        }.adjust()
-
-    val offsetFourButtonSet =
-        when (size) {
-            GamepadSize.LARGE -> IntOffset(x = 20, y = 87)
-            GamepadSize.MEDIUM -> IntOffset(x = 30, y = 123)
-            GamepadSize.SMALL -> IntOffset(x = 30, y = 97)
-        }.adjust()
-
-    val offsetShoulderButtonSet =
-        when (size) {
-            GamepadSize.LARGE -> IntOffset(x = 133, y = 212)
-            GamepadSize.MEDIUM -> IntOffset(x = 128, y = 220)
-            GamepadSize.SMALL -> IntOffset(x = 128, y = 191)
-        }.adjust()
-
-    val offsetShoulder3 =
-        when (size) {
-            GamepadSize.LARGE -> IntOffset(x = 363, y = 187)
-            GamepadSize.MEDIUM -> IntOffset(x = 348, y = 166)
-            GamepadSize.SMALL -> IntOffset(x = 351, y = 130)
-        }.adjust()
-
-    val offsetJoystick =
-        when (size) {
-            GamepadSize.LARGE -> IntOffset(x = 215, y = 40)
-            GamepadSize.MEDIUM -> IntOffset(x = 185, y = 45)
-            GamepadSize.SMALL -> IntOffset(x = 185, y = 15)
-        }.adjust()
-
-    val roundedButtonCornerRadius = 50
+    fun getJoystickSize(): Int {
+        return when (size) {
+            GamepadSize.LARGE -> 128
+            GamepadSize.MEDIUM -> 128
+            GamepadSize.SMALL -> 128
+        }
+    }
 
     val backgroundColor =
         when (colorTheme) {
-            GamepadColorTheme.LIGHT -> WhiteE5
-            GamepadColorTheme.DARK -> Gray44
+            GamepadColorTheme.LIGHT -> BackgroundBaseColorLight
+            GamepadColorTheme.DARK -> BackgroundBaseColorDark
+        }
+
+    val slatColor =
+        when (colorTheme) {
+            GamepadColorTheme.LIGHT -> SlatColorLight
+            GamepadColorTheme.DARK -> SlatColorDark
         }
 
     val joystickBackgroundColor =
@@ -185,28 +131,23 @@ class GamepadTheme(
             GamepadColorTheme.DARK -> Black23
         }
 
-    val labelTextColor =
+    val panelColors =
         when (colorTheme) {
-            GamepadColorTheme.LIGHT -> Black00
-            GamepadColorTheme.DARK -> WhiteEC
+            GamepadColorTheme.LIGHT -> listOf(PanelColorLightStart, PanelColorLightEnd)
+            GamepadColorTheme.DARK -> listOf(PanelColorDarkStart, PanelColorDarkEnd)
         }
-
-    val joystickOuterRingGradient = listOf(Gray83, Black1D)
-    val joystickInnerRingGradient = listOf(Gray4A, Black22)
-
-    val buttonTextColor = WhiteEC
-
-    // For temporary components
-    val uxrSizeLabelHeight = 46.adjust()
-    val uxrButtonSpacingTop = 7.adjust()
-    val uxrButtonSpacingSide = 10.adjust()
-    val uxrCheckboxOffset = 10.adjust()
-    val uxrCheckboxLabelOffset = (-10).adjust() // TODO this makes checkbox and the label closer
-    val uxrFontSizeCheckBox = 14.sp
-    val uxrFontSizeCheckBoxSpecial = 24.sp
 
     fun isLightTheme(): Boolean {
         return colorTheme == GamepadColorTheme.LIGHT
+    }
+
+    @DrawableRes
+    fun getJoystickResource(): Int {
+        return if (isLightTheme()) {
+            R.drawable.stick
+        } else {
+            R.drawable.stick_dark
+        }
     }
 
     @DrawableRes

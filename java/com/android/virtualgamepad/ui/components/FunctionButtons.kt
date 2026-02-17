@@ -20,15 +20,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -44,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -53,6 +56,9 @@ import androidx.compose.ui.window.Dialog
 import com.android.virtualgamepad.R
 import com.android.virtualgamepad.model.GameButtonType
 import com.android.virtualgamepad.ui.LocalGamepadTheme
+import com.android.virtualgamepad.ui.components.StringResourceAdapter.colorThemeIndex
+import com.android.virtualgamepad.ui.components.StringResourceAdapter.gamepadSizeIndex
+import com.android.virtualgamepad.ui.components.StringResourceAdapter.gamepadStyleIndex
 import com.android.virtualgamepad.ui.theme.GamepadColorTheme
 import com.android.virtualgamepad.ui.theme.GamepadSize
 import com.android.virtualgamepad.ui.theme.GamepadStyle
@@ -60,41 +66,43 @@ import com.android.virtualgamepad.ui.theme.VirtualGamepadTheme
 
 @Composable
 fun FunctionButtons(
+    modifier: Modifier = Modifier,
     onGamepadStyleChanged: (GamepadStyle) -> Unit,
     onGamepadSizeChanged: (GamepadSize) -> Unit,
     onGamepadColorThemeChanged: (GamepadColorTheme) -> Unit,
+    onGamepadDismissed: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val theme = LocalGamepadTheme.current
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxSize(),
+    val functionButtonWidth = theme.getFunctionButtonWidth(screenWidthDp)
+    val functionButtonHeight = theme.getFunctionButtonHeight(screenWidthDp)
+
+    Row(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.wrapContentSize(),
+    ) {
+        SettingsButton(
+            modifier = Modifier.width(functionButtonWidth.dp).height(functionButtonHeight.dp)
         ) {
-            SettingsButton(
-                modifier =
-                    Modifier.width(theme.functionButtonWidth.dp)
-                        .height(theme.functionButtonHeight.dp)
-            ) {
-                expanded = true
-            }
-            GameButton(
-                GameButtonType.Menu,
-                modifier =
-                    Modifier.width(theme.functionButtonWidth.dp)
-                        .height(theme.functionButtonHeight.dp),
-            )
+            expanded = true
         }
-        if (expanded) {
-            GamepadSettingsDialog(
-                onGamepadStyleChanged,
-                onGamepadSizeChanged,
-                onGamepadColorThemeChanged,
-                { expanded = false },
-            )
-        }
+        Spacer(modifier = Modifier.width(128.dp))
+        GameButton(
+            GameButtonType.Menu,
+            modifier = Modifier.width(functionButtonWidth.dp).height(functionButtonHeight.dp),
+        )
+    }
+    if (expanded) {
+        GamepadSettingsDialog(
+            onGamepadStyleChanged = onGamepadStyleChanged,
+            onGamepadSizeChanged = onGamepadSizeChanged,
+            onGamepadColorThemeChanged = onGamepadColorThemeChanged,
+            onGamepadDismissed = onGamepadDismissed,
+            onDismissRequest = { expanded = false },
+        )
     }
 }
 
@@ -103,6 +111,7 @@ fun GamepadSettingsDialog(
     onGamepadStyleChanged: (GamepadStyle) -> Unit,
     onGamepadSizeChanged: (GamepadSize) -> Unit,
     onGamepadColorThemeChanged: (GamepadColorTheme) -> Unit,
+    onGamepadDismissed: () -> Unit,
     onDismissRequest: () -> Unit,
 ) {
     Dialog(onDismissRequest = onDismissRequest) {
@@ -131,6 +140,9 @@ fun GamepadSettingsDialog(
                 )
 
                 GamepadColorThemeSelector(onGamepadColorThemeChanged)
+                Button(onClick = onGamepadDismissed) {
+                    Text(text = "dismiss") // TODO style the button.
+                }
             }
         }
     }
@@ -145,6 +157,7 @@ fun GamepadStyleSelector(onGamepadStyleSelected: (GamepadStyle) -> Unit) {
         },
         label = stringResource(R.string.label_gamepad_style),
         items = stringArrayResource(R.array.gamepad_style_items).toList(),
+        selectionIndex = gamepadStyleIndex(LocalGamepadTheme.current.style),
     )
 }
 
@@ -157,6 +170,7 @@ fun GamepadSizeSelector(onGamepadSizeSelected: (GamepadSize) -> Unit) {
         },
         label = stringResource(R.string.label_gamepad_size),
         items = stringArrayResource(R.array.gamepad_size_items).toList(),
+        selectionIndex = gamepadSizeIndex(LocalGamepadTheme.current.size),
     )
 }
 
@@ -168,13 +182,19 @@ fun GamepadColorThemeSelector(onGamepadColorThemeSelected: (GamepadColorTheme) -
             onGamepadColorThemeSelected(colorTheme)
         },
         options = stringArrayResource(R.array.gamepad_theme_items).toList(),
+        selectionIndex = colorThemeIndex(LocalGamepadTheme.current.colorTheme),
     )
 }
 
 @Composable
-fun GamepadDropdownMenu(onItemSelected: (Int) -> Unit, label: String, items: List<String>) {
+fun GamepadDropdownMenu(
+    onItemSelected: (Int) -> Unit,
+    label: String,
+    items: List<String>,
+    selectionIndex: Int,
+) {
     var expanded by remember { mutableStateOf(false) }
-    var selectedIndex by remember { mutableStateOf(0) }
+    var selectedIndex by remember { mutableStateOf(selectionIndex) }
     val selectedText = items.getOrNull(selectedIndex) ?: ""
 
     Box {
@@ -209,8 +229,8 @@ fun GamepadDropdownMenu(onItemSelected: (Int) -> Unit, label: String, items: Lis
 }
 
 @Composable
-fun ThemeSelectionRow(onOptionSelected: (Int) -> Unit, options: List<String>) {
-    val selectedOption = remember { mutableStateOf(options.firstOrNull()) }
+fun ThemeSelectionRow(onOptionSelected: (Int) -> Unit, options: List<String>, selectionIndex: Int) {
+    val selectedOption = remember { mutableStateOf(options[selectionIndex]) }
 
     Row(
         modifier = Modifier.selectableGroup().fillMaxWidth(),
@@ -248,5 +268,7 @@ fun ThemeSelectionRow(onOptionSelected: (Int) -> Unit, options: List<String>) {
 @Preview(showBackground = true, widthDp = 300, heightDp = 70)
 @Composable
 fun FunctionButtonsPreview() {
-    VirtualGamepadTheme { FunctionButtons({ _ -> }, { _ -> }, { _ -> }) }
+    VirtualGamepadTheme {
+        FunctionButtons(Modifier.width(300.dp).height(70.dp), { _ -> }, { _ -> }, { _ -> }, {})
+    }
 }

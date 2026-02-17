@@ -18,8 +18,9 @@ package com.android.virtualgamepad.ui
 
 import android.app.Activity
 import android.content.Context
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -35,21 +36,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.android.virtualgamepad.R
-import com.android.virtualgamepad.ui.components.DPad
-import com.android.virtualgamepad.ui.components.FaceButtons
+import androidx.constraintlayout.compose.ConstraintLayout
+import com.android.virtualgamepad.model.GameButtonType
 import com.android.virtualgamepad.ui.components.FunctionButtons
+import com.android.virtualgamepad.ui.components.GameButton
+import com.android.virtualgamepad.ui.components.GamepadBackground
 import com.android.virtualgamepad.ui.components.LeftJoystick
+import com.android.virtualgamepad.ui.components.PanelBackground
 import com.android.virtualgamepad.ui.components.RightJoystick
-import com.android.virtualgamepad.ui.components.ShoulderButtonsL1L2
-import com.android.virtualgamepad.ui.components.ShoulderButtonsL3
-import com.android.virtualgamepad.ui.components.ShoulderButtonsR1R2
-import com.android.virtualgamepad.ui.components.ShoulderButtonsR3
 import com.android.virtualgamepad.ui.theme.GamepadTheme
 import com.android.virtualgamepad.ui.theme.VirtualGamepadTheme
 
@@ -58,201 +57,212 @@ val LocalGamepadTheme = compositionLocalOf { GamepadTheme.MEDIUM_LIGHT }
 val LocalLayoutEditor = compositionLocalOf { LayoutEditor() }
 
 @Composable
-fun Gamepad(initialGamepadTheme: GamepadTheme? = null) {
-
-    val screenWidthDp = LocalConfiguration.current.screenWidthDp
-    var gamepadTheme by remember {
-        mutableStateOf(initialGamepadTheme ?: GamepadTheme(screenWithDp = screenWidthDp))
-    }
+fun Gamepad(
+    theme: GamepadTheme? = null,
+    onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
+    onGamepadDismissed: () -> Unit = {},
+) {
+    var gamepadTheme by remember { mutableStateOf(theme ?: GamepadTheme()) }
 
     val context = LocalContext.current
     val sharedPref = (context as? Activity)?.getPreferences(Context.MODE_PRIVATE)
     val layoutEditor = remember { LayoutEditor().also { it.load(sharedPref) } }
 
-    val toastMessageSaved = stringResource(R.string.toast_saved)
-
     CompositionLocalProvider(
         LocalGamepadTheme provides gamepadTheme,
         LocalLayoutEditor provides layoutEditor,
     ) {
-        Box(modifier = Modifier.fillMaxSize().background(gamepadTheme.backgroundColor)) {
-
-            // Function buttons: select, start, and menu
-            Box(
-                modifier =
-                    Modifier.align(Alignment.TopCenter)
-                        .fillMaxWidth()
-                        .height(gamepadTheme.roundButtonSize.dp)
-                        .padding(
-                            start = gamepadTheme.offsetFunctionButtons.x.dp,
-                            end = gamepadTheme.offsetFunctionButtons.x.dp,
-                        )
-                        .offset(y = gamepadTheme.offsetFunctionButtons.y.dp)
-            ) {
-                FunctionButtons(
-                    onGamepadStyleChanged = { style ->
-                        gamepadTheme = gamepadTheme.copy(style = style)
-                    },
-                    onGamepadSizeChanged = { size ->
-                        gamepadTheme = gamepadTheme.copy(size = size)
-                    },
-                    onGamepadColorThemeChanged = { colorTheme ->
-                        gamepadTheme = gamepadTheme.copy(colorTheme = colorTheme)
-                    },
-                )
-            }
-
-            // Left controls: dpad, L1, L2, L3, and left thumb stick
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomStart) {
-                // Dpad
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.fourButtonBoxSize.x.dp)
-                            .height(gamepadTheme.fourButtonBoxSize.y.dp)
-                            .offset(
-                                x = gamepadTheme.offsetFourButtonSet.x.dp,
-                                y = -gamepadTheme.offsetFourButtonSet.y.dp,
-                            )
-                ) {
-                    DPad()
-                }
-
-                // L1 and L2
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.shoulderButtonBox.dp)
-                            .height(gamepadTheme.shoulderButtonBox.dp)
-                            .offset(
-                                x = gamepadTheme.offsetShoulderButtonSet.x.dp,
-                                y = -gamepadTheme.offsetShoulderButtonSet.y.dp,
-                            )
-                ) {
-                    ShoulderButtonsL1L2()
-                }
-
-                // L3
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.roundButtonSize.dp)
-                            .height(gamepadTheme.roundButtonSize.dp)
-                            .offset(
-                                x = gamepadTheme.offsetShoulder3.x.dp,
-                                y = -gamepadTheme.offsetShoulder3.y.dp,
-                            )
-                ) {
-                    ShoulderButtonsL3()
-                }
-
-                // Left joystick
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.joystickBox.dp)
-                            .height(gamepadTheme.joystickBox.dp)
-                            .offset(
-                                x = gamepadTheme.offsetJoystick.x.dp,
-                                y = -gamepadTheme.offsetJoystick.y.dp,
-                            )
-                ) {
-                    LeftJoystick()
-                }
-            }
-
-            // Right controls: face buttons, R1, R2, R3, and right thumb stick
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
-                // Face buttons
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.fourButtonBoxSize.x.dp)
-                            .height(gamepadTheme.fourButtonBoxSize.y.dp)
-                            .offset(
-                                x = -gamepadTheme.offsetFourButtonSet.x.dp,
-                                y = -gamepadTheme.offsetFourButtonSet.y.dp,
-                            )
-                ) {
-                    FaceButtons()
-                }
-
-                // R1 and R2
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.shoulderButtonBox.dp)
-                            .height(gamepadTheme.shoulderButtonBox.dp)
-                            .offset(
-                                x = -gamepadTheme.offsetShoulderButtonSet.x.dp,
-                                y = -gamepadTheme.offsetShoulderButtonSet.y.dp,
-                            )
-                ) {
-                    ShoulderButtonsR1R2()
-                }
-
-                // R3
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.roundButtonSize.dp)
-                            .height(gamepadTheme.roundButtonSize.dp)
-                            .offset(
-                                x = -gamepadTheme.offsetShoulder3.x.dp,
-                                y = -gamepadTheme.offsetShoulder3.y.dp,
-                            )
-                ) {
-                    ShoulderButtonsR3()
-                }
-
-                // Right joystick
-                Box(
-                    modifier =
-                        Modifier.width(gamepadTheme.joystickBox.dp)
-                            .height(gamepadTheme.joystickBox.dp)
-                            .offset(
-                                x = -gamepadTheme.offsetJoystick.x.dp,
-                                y = -gamepadTheme.offsetJoystick.y.dp,
-                            )
-                ) {
-                    RightJoystick()
-                }
+        Box(modifier = Modifier.fillMaxSize()) {
+            GamepadBackground()
+            FunctionButtonPanel(
+                modifier = Modifier.align(Alignment.TopCenter),
+                onGamepadThemeChanged = { newGamepadTheme ->
+                    gamepadTheme = newGamepadTheme
+                    onGamepadThemeChanged(newGamepadTheme)
+                },
+                onGamepadDismissed = onGamepadDismissed,
+            )
+            Row {
+                LeftControlPanel(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.width(gamepadTheme.getLeftRightSpacerWidth().dp))
+                RightControlPanel(modifier = Modifier.weight(1f))
             }
         }
+    }
+}
+
+@Composable
+fun FunctionButtonPanel(
+    modifier: Modifier,
+    onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
+    onGamepadDismissed: () -> Unit = {},
+) {
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val gamepadTheme = LocalGamepadTheme.current
+
+    val roundButtonSize = gamepadTheme.getRoundButtonSize(screenWidthDp)
+    val offsetFunctionButtons = gamepadTheme.getOffsetFunctionButtons(screenWidthDp)
+    FunctionButtons(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .height(roundButtonSize.dp)
+                .padding(start = offsetFunctionButtons.x.dp, end = offsetFunctionButtons.x.dp)
+                .offset(y = offsetFunctionButtons.y.dp),
+        onGamepadStyleChanged = { style ->
+            onGamepadThemeChanged(gamepadTheme.copy(style = style))
+        },
+        onGamepadSizeChanged = { size -> onGamepadThemeChanged(gamepadTheme.copy(size = size)) },
+        onGamepadColorThemeChanged = { colorTheme ->
+            onGamepadThemeChanged(gamepadTheme.copy(colorTheme = colorTheme))
+        },
+        onGamepadDismissed = onGamepadDismissed,
+    )
+}
+
+/** Left control panel: dpad, L1, L2, L3, and left thumb stick */
+@Composable
+fun LeftControlPanel(modifier: Modifier) {
+
+    val gamepadTheme = LocalGamepadTheme.current
+
+    val layoutSpec = GamepadLayoutSpec(gamepadTheme)
+    val joystickBox = layoutSpec.computeJoystickBoxSize()
+
+    val constraints = layoutSpec.computeLeftPanelConstraintSet()
+
+    ConstraintLayout(constraintSet = constraints, modifier = modifier.fillMaxSize()) {
+        val screenWidthDp = LocalConfiguration.current.screenWidthDp
+        val screenHeightDp = LocalConfiguration.current.screenHeightDp
+        PanelBackground(
+            modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.leftPanelBackgroundId),
+            rounding = layoutSpec.computeJoystickRadiusUnitCoordinateSystem(screenHeightDp),
+            isPointOnRight = true,
+            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
+            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
+        )
+        GameButton(GameButtonType.DPAD_UP, modifier = Modifier.layoutId(GamepadLayoutSpec.dpadUpId))
+
+        GameButton(
+            GameButtonType.DPAD_DOWN,
+            modifier = Modifier.layoutId(GamepadLayoutSpec.dpadDownId),
+        )
+
+        GameButton(
+            GameButtonType.DPAD_LEFT,
+            modifier = Modifier.layoutId(GamepadLayoutSpec.dpadLeftId),
+        )
+
+        GameButton(
+            GameButtonType.DPAD_RIGHT,
+            modifier = Modifier.layoutId(GamepadLayoutSpec.dpadRightId),
+        )
+
+        // L1 and L2
+        GameButton(GameButtonType.L1, modifier = Modifier.layoutId(GamepadLayoutSpec.l1Id))
+
+        GameButton(GameButtonType.L2, modifier = Modifier.layoutId(GamepadLayoutSpec.l2Id))
+
+        // L3
+        GameButton(GameButtonType.L3, modifier = Modifier.layoutId(GamepadLayoutSpec.l3Id))
+
+        // Left joystick
+        LeftJoystick(
+            modifier =
+                Modifier.width(joystickBox.dp)
+                    .height(joystickBox.dp)
+                    .layoutId(GamepadLayoutSpec.leftJoystickId)
+        )
+    }
+}
+
+/** Right control panel: face buttons, R1, R2, R3, and right thumb stick. */
+@Composable
+fun RightControlPanel(modifier: Modifier) {
+
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val gamepadTheme = LocalGamepadTheme.current
+
+    val joystickBox = gamepadTheme.getJoystickBox(screenWidthDp)
+
+    val layoutSpec = GamepadLayoutSpec(gamepadTheme)
+
+    val constraintSet = layoutSpec.computeRightPanelConstraintSet()
+
+    ConstraintLayout(constraintSet = constraintSet, modifier = modifier.fillMaxSize()) {
+        val screenWidthDp = LocalConfiguration.current.screenWidthDp
+        val screenHeightDp = LocalConfiguration.current.screenHeightDp
+        PanelBackground(
+            modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.rightPanelBackgroundId),
+            rounding = layoutSpec.computeJoystickRadiusUnitCoordinateSystem(screenHeightDp),
+            isPointOnRight = false,
+            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
+            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
+        )
+        GameButton(GameButtonType.A, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonAId))
+
+        GameButton(GameButtonType.B, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonBId))
+
+        GameButton(GameButtonType.X, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonXId))
+
+        GameButton(GameButtonType.Y, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonYId))
+
+        // R1 and R2
+        GameButton(GameButtonType.R1, modifier = Modifier.layoutId(GamepadLayoutSpec.r1Id))
+
+        GameButton(GameButtonType.R2, modifier = Modifier.layoutId(GamepadLayoutSpec.r2Id))
+
+        // R3
+        GameButton(GameButtonType.R3, modifier = Modifier.layoutId(GamepadLayoutSpec.r3Id))
+
+        // Right joystick
+        RightJoystick(
+            modifier =
+                Modifier.width(joystickBox.dp)
+                    .height(joystickBox.dp)
+                    .layoutId(GamepadLayoutSpec.rightJoystickId)
+        )
     }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
 fun GamepadPreviewLargeLight() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme.LARGE_LIGHT) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.LARGE_LIGHT) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
 fun GamepadPreviewLargeDark() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme.LARGE_DARK) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.LARGE_DARK) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
 fun GamepadPreviewMediumLight() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme.MEDIUM_LIGHT) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.MEDIUM_LIGHT) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
 fun GamepadPreviewMediumDark() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme.MEDIUM_DARK) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.MEDIUM_DARK) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
 fun GamepadPreviewSmallLight() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme.SMALL_LIGHT) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.SMALL_LIGHT) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
 fun GamepadPreviewSmallDark() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme.SMALL_DARK) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.SMALL_DARK) }
 }
 
 @Preview(showBackground = true, widthDp = 600, heightDp = 300)
 @Composable
 fun GamepadPreviewLargeLightOnSmallerDisplay() {
-    VirtualGamepadTheme { Gamepad(GamepadTheme(screenWithDp = 600)) }
+    VirtualGamepadTheme { Gamepad(theme = GamepadTheme.SMALL_LIGHT) }
 }
