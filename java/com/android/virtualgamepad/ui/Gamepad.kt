@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -48,6 +47,7 @@ import com.android.virtualgamepad.ui.components.FunctionButtons
 import com.android.virtualgamepad.ui.components.GameButton
 import com.android.virtualgamepad.ui.components.GamepadBackground
 import com.android.virtualgamepad.ui.components.LeftJoystick
+import com.android.virtualgamepad.ui.components.PanelBackground
 import com.android.virtualgamepad.ui.components.RightJoystick
 import com.android.virtualgamepad.ui.theme.GamepadTheme
 import com.android.virtualgamepad.ui.theme.VirtualGamepadTheme
@@ -57,7 +57,11 @@ val LocalGamepadTheme = compositionLocalOf { GamepadTheme.MEDIUM_LIGHT }
 val LocalLayoutEditor = compositionLocalOf { LayoutEditor() }
 
 @Composable
-fun Gamepad(theme: GamepadTheme? = null, onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> }) {
+fun Gamepad(
+    theme: GamepadTheme? = null,
+    onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
+    onGamepadDismissed: () -> Unit = {},
+) {
     var gamepadTheme by remember { mutableStateOf(theme ?: GamepadTheme()) }
 
     val context = LocalContext.current
@@ -71,11 +75,12 @@ fun Gamepad(theme: GamepadTheme? = null, onGamepadThemeChanged: (GamepadTheme) -
         Box(modifier = Modifier.fillMaxSize()) {
             GamepadBackground()
             FunctionButtonPanel(
-                Modifier.align(Alignment.TopCenter),
-                { newGamepadTheme ->
+                modifier = Modifier.align(Alignment.TopCenter),
+                onGamepadThemeChanged = { newGamepadTheme ->
                     gamepadTheme = newGamepadTheme
                     onGamepadThemeChanged(newGamepadTheme)
                 },
+                onGamepadDismissed = onGamepadDismissed,
             )
             Row {
                 LeftControlPanel(modifier = Modifier.weight(1f))
@@ -90,6 +95,7 @@ fun Gamepad(theme: GamepadTheme? = null, onGamepadThemeChanged: (GamepadTheme) -
 fun FunctionButtonPanel(
     modifier: Modifier,
     onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
+    onGamepadDismissed: () -> Unit = {},
 ) {
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val gamepadTheme = LocalGamepadTheme.current
@@ -110,6 +116,7 @@ fun FunctionButtonPanel(
         onGamepadColorThemeChanged = { colorTheme ->
             onGamepadThemeChanged(gamepadTheme.copy(colorTheme = colorTheme))
         },
+        onGamepadDismissed = onGamepadDismissed,
     )
 }
 
@@ -117,15 +124,23 @@ fun FunctionButtonPanel(
 @Composable
 fun LeftControlPanel(modifier: Modifier) {
 
-    val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val gamepadTheme = LocalGamepadTheme.current
 
-    val joystickBox = gamepadTheme.getJoystickBox(screenWidthDp)
     val layoutSpec = GamepadLayoutSpec(gamepadTheme)
+    val joystickBox = layoutSpec.computeJoystickBoxSize()
 
     val constraints = layoutSpec.computeLeftPanelConstraintSet()
 
     ConstraintLayout(constraintSet = constraints, modifier = modifier.fillMaxSize()) {
+        val screenWidthDp = LocalConfiguration.current.screenWidthDp
+        val screenHeightDp = LocalConfiguration.current.screenHeightDp
+        PanelBackground(
+            modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.leftPanelBackgroundId),
+            rounding = layoutSpec.computeJoystickRadiusUnitCoordinateSystem(screenHeightDp),
+            isPointOnRight = true,
+            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
+            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
+        )
         GameButton(GameButtonType.DPAD_UP, modifier = Modifier.layoutId(GamepadLayoutSpec.dpadUpId))
 
         GameButton(
@@ -175,6 +190,15 @@ fun RightControlPanel(modifier: Modifier) {
     val constraintSet = layoutSpec.computeRightPanelConstraintSet()
 
     ConstraintLayout(constraintSet = constraintSet, modifier = modifier.fillMaxSize()) {
+        val screenWidthDp = LocalConfiguration.current.screenWidthDp
+        val screenHeightDp = LocalConfiguration.current.screenHeightDp
+        PanelBackground(
+            modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.rightPanelBackgroundId),
+            rounding = layoutSpec.computeJoystickRadiusUnitCoordinateSystem(screenHeightDp),
+            isPointOnRight = false,
+            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
+            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
+        )
         GameButton(GameButtonType.A, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonAId))
 
         GameButton(GameButtonType.B, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonBId))
