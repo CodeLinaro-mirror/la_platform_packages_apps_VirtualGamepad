@@ -137,10 +137,14 @@ fun LeftControlPanel(modifier: Modifier) {
         val screenHeightDp = LocalConfiguration.current.screenHeightDp
         PanelBackground(
             modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.leftPanelBackgroundId),
-            rounding = layoutSpec.panelRounding(),
+            rounding =
+                layoutSpec.computeJoystickRadiusUnitCoordinateSystem(
+                    screenWidthDp = screenWidthDp,
+                    screenHeightDp = screenHeightDp,
+                ),
             isPointOnRight = true,
-            cornerX = layoutSpec.panelX(),
-            cornerY = layoutSpec.panelY(),
+            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
+            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
         )
         GameButton(GameButtonType.DPAD_UP, modifier = Modifier.layoutId(GamepadLayoutSpec.dpadUpId))
 
@@ -194,10 +198,14 @@ fun RightControlPanel(modifier: Modifier) {
         val screenHeightDp = LocalConfiguration.current.screenHeightDp
         PanelBackground(
             modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.rightPanelBackgroundId),
-            rounding = layoutSpec.panelRounding(),
+            rounding =
+                layoutSpec.computeJoystickRadiusUnitCoordinateSystem(
+                    screenWidthDp = screenWidthDp,
+                    screenHeightDp = screenHeightDp,
+                ),
             isPointOnRight = false,
-            cornerX = layoutSpec.panelX(),
-            cornerY = layoutSpec.panelY(),
+            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
+            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
         )
         GameButton(GameButtonType.A, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonAId))
 
