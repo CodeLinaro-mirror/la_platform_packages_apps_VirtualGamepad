@@ -16,6 +16,7 @@
 
 package com.android.virtualgamepad.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -182,7 +183,7 @@ fun GamepadStyleDialog(
                     gamepadTheme = gamepadTheme,
                 )
 
-                GamepadColorThemeSelector(gamepadTheme, onGamepadColorThemeChanged)
+                GamepadColorThemeSelector(onGamepadColorThemeChanged)
             }
         }
     }
@@ -219,7 +220,6 @@ fun GamepadSettingsDialog(
                         modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                         imageVector = Icons.Filled.SportsEsports,
                         contentDescription = null,
-                        tint = gamepadTheme.dialogIconTint(),
                     )
                     Column() {
                         DialogTitle(
@@ -266,7 +266,6 @@ fun GamepadSettingsDialog(
                             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                             imageVector = Icons.Filled.Vibration,
                             contentDescription = null,
-                            tint = gamepadTheme.dialogIconTint(),
                         )
                         DialogTitle(
                             text = stringResource(R.string.haptics),
@@ -306,7 +305,6 @@ fun GamepadSettingsDialog(
                         modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                         imageVector = Icons.Filled.Close,
                         contentDescription = null,
-                        tint = gamepadTheme.dialogIconTint(),
                     )
                     DialogTitle(
                         text = stringResource(R.string.hide_gamepad),
@@ -427,12 +425,8 @@ fun GamepadSizeSelector(gamepadTheme: GamepadTheme, onGamepadSizeSelected: (Game
 }
 
 @Composable
-fun GamepadColorThemeSelector(
-    gamepadTheme: GamepadTheme,
-    onGamepadColorThemeSelected: (GamepadColorTheme) -> Unit,
-) {
+fun GamepadColorThemeSelector(onGamepadColorThemeSelected: (GamepadColorTheme) -> Unit) {
     ThemeSelectionRow(
-        gamepadTheme = gamepadTheme,
         onOptionSelected = { index ->
             val colorTheme = StringResourceAdapter.colorThemeFromIndex(index)
             onGamepadColorThemeSelected(colorTheme)
@@ -468,11 +462,7 @@ fun GamepadDropdownMenu(
                     modifier = Modifier.weight(1f),
                     style = gamepadTheme.dropDownItemStyle(),
                 )
-                Icon(
-                    imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = description,
-                    tint = gamepadTheme.dialogIconTint(),
-                )
+                Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = description)
             }
         }
 
@@ -480,8 +470,8 @@ fun GamepadDropdownMenu(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            containerColor = gamepadTheme.dropdownColor(),
-            shape = MaterialTheme.shapes.large,
+            modifier = Modifier.background(gamepadTheme.dropdownColor()),
+            shape = RoundedCornerShape(28.dp),
         ) {
             items.forEachIndexed { index, item ->
                 DropdownMenuItem(
@@ -499,12 +489,7 @@ fun GamepadDropdownMenu(
 }
 
 @Composable
-fun ThemeSelectionRow(
-    gamepadTheme: GamepadTheme,
-    onOptionSelected: (Int) -> Unit,
-    options: List<String>,
-    selectionIndex: Int,
-) {
+fun ThemeSelectionRow(onOptionSelected: (Int) -> Unit, options: List<String>, selectionIndex: Int) {
     val selectedOption = remember { mutableStateOf(options[selectionIndex]) }
 
     Row(
@@ -532,7 +517,7 @@ fun ThemeSelectionRow(
                 )
                 Text(
                     text = text,
-                    style = gamepadTheme.dialogHeaderStyle(),
+                    style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             }

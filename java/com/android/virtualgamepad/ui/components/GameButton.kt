@@ -47,7 +47,6 @@ import kotlin.math.max
 @Composable
 internal fun GamePadButton(
     @DrawableRes buttonRes: Int,
-    @DrawableRes pressedButtonRes: Int,
     @StringRes descriptionRes: Int,
     key: String,
     modifier: Modifier = Modifier,
@@ -128,7 +127,7 @@ internal fun GamePadButton(
     ) {
         Image(
             modifier = Modifier.fillMaxSize(),
-            painter = painterResource(if (isPressed) pressedButtonRes else buttonRes),
+            painter = painterResource(buttonRes),
             contentDescription = description,
         )
     }
@@ -140,17 +139,14 @@ fun GameButton(gameButtonType: GameButtonType, modifier: Modifier = Modifier) {
     val localView = LocalView.current
     val gamepadState = LocalGamepadState.current
     val theme = LocalGamepadTheme.current
-
     val buttonRes = theme.gameButtonResource(gameButtonType)
-    val pressedButtonRes = theme.gameButtonPressedResource(gameButtonType)
     val buttonDescription = theme.gameButtonDescription(gameButtonType)
 
     GamePadButton(
-        buttonRes = buttonRes,
-        pressedButtonRes = pressedButtonRes,
-        descriptionRes = buttonDescription,
-        key = key,
-        modifier = modifier,
+        buttonRes,
+        buttonDescription,
+        key,
+        modifier,
         onButtonDown = {
             gamepadState?.onButtonDown(gameButtonType)
             if (theme.isHapticsEnabled) {
@@ -177,17 +173,14 @@ fun GameButton(gameButtonType: GameButtonType, modifier: Modifier = Modifier) {
 fun SettingsButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
     val theme = LocalGamepadTheme.current
-
     val buttonRes = theme.settingsButtonResource()
-    val pressedButtonRes = theme.settingsButtonPressedResource()
     val descriptionRes = theme.settingsButtonDescription()
 
     GamePadButton(
-        buttonRes = buttonRes,
-        pressedButtonRes = pressedButtonRes,
-        descriptionRes = descriptionRes,
-        key = "Settings",
-        modifier = modifier,
+        buttonRes,
+        descriptionRes,
+        "Settings",
+        modifier,
         onButtonDown = {},
         onButtonUp = {},
         onClick = onClick,
