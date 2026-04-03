@@ -37,13 +37,35 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Cài đặt hiệu ứng xúc giác"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Nút chế độ"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Cần điều khiển"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Cần điều khiển bên trái"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Cần điều khiển bên phải"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Nút A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Nút B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Nút X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Nút Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Nút L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Nút L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Nút L3"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Nút R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Nút R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Nút R3"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Nút chuyển lên trên trên D-pard"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Nút chuyển xuống dưới trên D-pad"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Nút chuyển sang trái trên D-pad"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Nút chuyển sang phải trên D-pad"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Nút trình đơn"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Nút Cài đặt"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Chọn kiểu tay điều khiển trò chơi"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Chọn kích thước tay điều khiển trò chơi"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Ẩn tay điều khiển trò chơi"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Ẩn tay điều khiển trò chơi"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Mở trình đơn về kiểu tay điều khiển trò chơi."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Xúc giác"</string>
-    <string name="description_checked" msgid="3645847096266326666">"Đã đánh dấu"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Chế độ xúc giác đang bật"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Chế độ xúc giác đã tắt"</string>
+    <string name="description_checked" msgid="3645847096266326666">"Đã chọn"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Tạm ẩn"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Luôn ẩn đối với trò chơi này"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Ẩn tay điều khiển trò chơi ảo?"</string>
+    <!-- no translation found for hide_gamepad_sub_text (6179404555634726333) -->
+    <skip />
 </resources>
