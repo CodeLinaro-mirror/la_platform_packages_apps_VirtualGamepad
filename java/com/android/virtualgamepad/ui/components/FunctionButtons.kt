@@ -16,7 +16,7 @@
 
 package com.android.virtualgamepad.ui.components
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,11 +60,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -112,7 +114,13 @@ fun FunctionButtons(
         ) {
             dialogState = DIALOG_STATE_SETTINGS
         }
-        Spacer(modifier = Modifier.width(128.dp))
+        Spacer(modifier = Modifier.width(32.dp))
+        Image(
+            painter = painterResource(gamepadTheme.brandPlaceholderResource()),
+            contentDescription = null,
+            modifier = Modifier.size(64.dp),
+        )
+        Spacer(modifier = Modifier.width(32.dp))
         GameButton(
             GameButtonType.Menu,
             modifier = Modifier.width(functionButtonWidth.dp).height(functionButtonHeight.dp),
@@ -159,7 +167,7 @@ fun GamepadStyleDialog(
 ) {
     Dialog(onDismissRequest = onDismissRequest) {
         Card(
-            modifier = Modifier.width(364.dp).wrapContentHeight().padding(16.dp),
+            modifier = Modifier.width(364.dp).wrapContentHeight().padding(0.dp),
             shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = gamepadTheme.dialogColor()),
         ) {
@@ -183,7 +191,7 @@ fun GamepadStyleDialog(
                     gamepadTheme = gamepadTheme,
                 )
 
-                GamepadColorThemeSelector(onGamepadColorThemeChanged)
+                GamepadColorThemeSelector(gamepadTheme, onGamepadColorThemeChanged)
             }
         }
     }
@@ -199,7 +207,7 @@ fun GamepadSettingsDialog(
 ) {
     Dialog(onDismissRequest = onDismissRequest) {
         Card(
-            modifier = Modifier.width(364.dp).wrapContentHeight().padding(16.dp),
+            modifier = Modifier.width(364.dp).wrapContentHeight().padding(0.dp),
             shape = MaterialTheme.shapes.large,
             colors = CardDefaults.cardColors(containerColor = gamepadTheme.dialogColor()),
         ) {
@@ -219,7 +227,8 @@ fun GamepadSettingsDialog(
                     Icon(
                         modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                         imageVector = Icons.Filled.SportsEsports,
-                        contentDescription = stringResource(R.string.description_gamepad_style),
+                        contentDescription = null,
+                        tint = gamepadTheme.dialogIconTint(),
                     )
                     Column() {
                         DialogTitle(
@@ -266,6 +275,7 @@ fun GamepadSettingsDialog(
                             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                             imageVector = Icons.Filled.Vibration,
                             contentDescription = null,
+                            tint = gamepadTheme.dialogIconTint(),
                         )
                         DialogTitle(
                             text = stringResource(R.string.haptics),
@@ -304,7 +314,8 @@ fun GamepadSettingsDialog(
                     Icon(
                         modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                         imageVector = Icons.Filled.Close,
-                        contentDescription = stringResource(R.string.description_hide_gamepad),
+                        contentDescription = null,
+                        tint = gamepadTheme.dialogIconTint(),
                     )
                     DialogTitle(
                         text = stringResource(R.string.hide_gamepad),
@@ -324,8 +335,9 @@ fun GamepadHideConfirmDialog(
 ) {
     Dialog(onDismissRequest = onDismissRequest) {
         Card(
-            modifier = Modifier.width(364.dp).wrapContentHeight().padding(16.dp),
+            modifier = Modifier.width(364.dp).wrapContentHeight().padding(0.dp),
             shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(containerColor = gamepadTheme.dialogColor()),
         ) {
             Column(
                 modifier = Modifier.padding(16.dp).fillMaxWidth(),
@@ -356,9 +368,17 @@ fun GamepadHideConfirmDialog(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(28.dp),
                     ) {
-                        Text(text = stringResource(R.string.always_hide))
+                        Text(
+                            text = stringResource(R.string.always_hide),
+                            style = gamepadTheme.dialogBodyStyle(),
+                        )
                     }
                 }
+
+                DialogSubtitle(
+                    text = stringResource(R.string.hide_gamepad_sub_text),
+                    gamepadTheme = gamepadTheme,
+                )
             }
         }
     }
@@ -393,7 +413,7 @@ fun GamepadStyleSelector(
         leadingIcon = {
             Icon(
                 imageVector = Icons.Filled.SportsEsports,
-                contentDescription = stringResource(R.string.description_gamepad_style),
+                contentDescription = null,
                 tint = gamepadTheme.dropdownItemTint(),
             )
         },
@@ -414,7 +434,7 @@ fun GamepadSizeSelector(gamepadTheme: GamepadTheme, onGamepadSizeSelected: (Game
         leadingIcon = {
             Icon(
                 imageVector = Icons.Filled.Straighten,
-                contentDescription = stringResource(R.string.description_gamepad_style),
+                contentDescription = null,
                 tint = gamepadTheme.dropdownItemTint(),
             )
         },
@@ -425,8 +445,12 @@ fun GamepadSizeSelector(gamepadTheme: GamepadTheme, onGamepadSizeSelected: (Game
 }
 
 @Composable
-fun GamepadColorThemeSelector(onGamepadColorThemeSelected: (GamepadColorTheme) -> Unit) {
+fun GamepadColorThemeSelector(
+    gamepadTheme: GamepadTheme,
+    onGamepadColorThemeSelected: (GamepadColorTheme) -> Unit,
+) {
     ThemeSelectionRow(
+        gamepadTheme = gamepadTheme,
         onOptionSelected = { index ->
             val colorTheme = StringResourceAdapter.colorThemeFromIndex(index)
             onGamepadColorThemeSelected(colorTheme)
@@ -460,9 +484,15 @@ fun GamepadDropdownMenu(
                 Text(
                     text = selectedText,
                     modifier = Modifier.weight(1f),
+                    softWrap = false,
+                    overflow = TextOverflow.Visible,
                     style = gamepadTheme.dropDownItemStyle(),
                 )
-                Icon(imageVector = Icons.Default.ArrowDropDown, contentDescription = description)
+                Icon(
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = description,
+                    tint = gamepadTheme.dialogIconTint(),
+                )
             }
         }
 
@@ -470,12 +500,19 @@ fun GamepadDropdownMenu(
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            modifier = Modifier.background(gamepadTheme.dropdownColor()),
-            shape = RoundedCornerShape(28.dp),
+            containerColor = gamepadTheme.dropdownColor(),
+            shape = MaterialTheme.shapes.large,
         ) {
             items.forEachIndexed { index, item ->
                 DropdownMenuItem(
-                    text = { Text(text = item, style = gamepadTheme.dropDownItemStyle()) },
+                    text = {
+                        Text(
+                            text = item,
+                            softWrap = false,
+                            overflow = TextOverflow.Visible,
+                            style = gamepadTheme.dropDownItemStyle(),
+                        )
+                    },
                     leadingIcon = leadingIcon,
                     onClick = {
                         selectedIndex = index
@@ -489,7 +526,12 @@ fun GamepadDropdownMenu(
 }
 
 @Composable
-fun ThemeSelectionRow(onOptionSelected: (Int) -> Unit, options: List<String>, selectionIndex: Int) {
+fun ThemeSelectionRow(
+    gamepadTheme: GamepadTheme,
+    onOptionSelected: (Int) -> Unit,
+    options: List<String>,
+    selectionIndex: Int,
+) {
     val selectedOption = remember { mutableStateOf(options[selectionIndex]) }
 
     Row(
@@ -517,7 +559,7 @@ fun ThemeSelectionRow(onOptionSelected: (Int) -> Unit, options: List<String>, se
                 )
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = gamepadTheme.dialogHeaderStyle(),
                     modifier = Modifier.padding(start = 4.dp),
                 )
             }
