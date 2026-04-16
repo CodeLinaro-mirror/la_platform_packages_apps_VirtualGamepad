@@ -59,7 +59,7 @@ val LocalLayoutEditor = compositionLocalOf { LayoutEditor() }
 fun Gamepad(
     theme: GamepadTheme? = null,
     onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
-    onGamepadDismissed: () -> Unit = {},
+    onGamepadDismissed: (Boolean) -> Unit = {},
 ) {
     var gamepadTheme by remember { mutableStateOf(theme ?: GamepadTheme()) }
 
@@ -98,7 +98,7 @@ fun Gamepad(
 fun FunctionButtonPanel(
     modifier: Modifier,
     onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
-    onGamepadDismissed: () -> Unit = {},
+    onGamepadDismissed: (Boolean) -> Unit = {},
 ) {
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val gamepadTheme = LocalGamepadTheme.current
@@ -137,14 +137,10 @@ fun LeftControlPanel(modifier: Modifier) {
         val screenHeightDp = LocalConfiguration.current.screenHeightDp
         PanelBackground(
             modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.leftPanelBackgroundId),
-            rounding =
-                layoutSpec.computeJoystickRadiusUnitCoordinateSystem(
-                    screenWidthDp = screenWidthDp,
-                    screenHeightDp = screenHeightDp,
-                ),
+            rounding = layoutSpec.panelRounding(),
             isPointOnRight = true,
-            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
-            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
+            cornerX = layoutSpec.panelX(),
+            cornerY = layoutSpec.panelY(),
         )
         GameButton(GameButtonType.DPAD_UP, modifier = Modifier.layoutId(GamepadLayoutSpec.dpadUpId))
 
@@ -198,14 +194,10 @@ fun RightControlPanel(modifier: Modifier) {
         val screenHeightDp = LocalConfiguration.current.screenHeightDp
         PanelBackground(
             modifier = Modifier.fillMaxSize().layoutId(GamepadLayoutSpec.rightPanelBackgroundId),
-            rounding =
-                layoutSpec.computeJoystickRadiusUnitCoordinateSystem(
-                    screenWidthDp = screenWidthDp,
-                    screenHeightDp = screenHeightDp,
-                ),
+            rounding = layoutSpec.panelRounding(),
             isPointOnRight = false,
-            cornerX = layoutSpec.computePanelCornerXPosition(screenWidthDp = screenWidthDp),
-            cornerY = layoutSpec.computeCornerYPosition(screenHeightDp),
+            cornerX = layoutSpec.panelX(),
+            cornerY = layoutSpec.panelY(),
         )
         GameButton(GameButtonType.A, modifier = Modifier.layoutId(GamepadLayoutSpec.faceButtonAId))
 
