@@ -26,8 +26,8 @@
   </string-array>
     <string name="label_gamepad_style" msgid="1542718986571188995">"Estilo de gamepad"</string>
   <string-array name="gamepad_style_items">
-    <item msgid="6427033374051500762">"Dois joysticks, alinhados"</item>
-    <item msgid="3695137406491092399">"Dois joysticks, desalinhados"</item>
+    <item msgid="6427033374051500762">"Duas alavancas alinhadas"</item>
+    <item msgid="3695137406491092399">"Duas alavancas alinhadas"</item>
   </string-array>
     <string name="label_gamepad_size" msgid="622658226522409740">"Tamanho"</string>
   <string-array name="gamepad_size_items">
