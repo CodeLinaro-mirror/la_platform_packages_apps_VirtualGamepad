@@ -21,6 +21,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.InputDevice
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -28,8 +30,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Density
 import com.android.virtualgamepad.backend.LocalGamepadBackend
 import com.android.virtualgamepad.backend.SettingsRepo
 import com.android.virtualgamepad.model.GamepadState
@@ -46,6 +49,7 @@ class GamepadActivity : ComponentActivity() {
     // anything that has security implications.
     var callerPackageName: String? = null
     lateinit var gamepadState: GamepadState
+    lateinit var fixedDensity: Density
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,12 +62,15 @@ class GamepadActivity : ComponentActivity() {
             }
         callerPackageName = intent.getStringExtra(Intent.EXTRA_PACKAGE_NAME)
         gamepadState = GamepadState(gamepadBackend)
+        fixedDensity = Density(2.5f, 1f)
         setContent {
             val settingsRepo = SettingsRepo(defaultTheme, getPreferences(MODE_PRIVATE))
             LocalView.current.requestUnbufferedDispatch(InputDevice.SOURCE_TOUCHSCREEN)
-            val userId = LocalContext.current.userId
             VirtualGamepadTheme {
-                CompositionLocalProvider(LocalGamepadState provides gamepadState) {
+                CompositionLocalProvider(
+                    LocalGamepadState provides gamepadState,
+                    LocalDensity provides fixedDensity,
+                ) {
                     Gamepad(
                         settingsRepo.getGamepadTheme(),
                         settingsRepo::setGamepadTheme,
@@ -99,16 +106,25 @@ class GamepadActivity : ComponentActivity() {
         gamepadBackend.disconnect()
     }
 
-    fun dismissGamepad() {
-        callerPackageName?.let { callerPackageName ->
-            AppGlobals.getPackageManager()
-                .setVirtualGamepadUserOption(
-                    callerPackageName,
-                    userId,
-                    PackageManager.VIRTUAL_GAMEPAD_USER_OPTION_OPT_OUT,
-                )
+    fun dismissGamepad(alwaysHide: Boolean) {
+        callerPackageName?.let { pkg ->
+            setUserOption(pkg, PackageManager.VIRTUAL_GAMEPAD_USER_OPTION_OPT_OUT)
+            if (!alwaysHide) {
+                // Hide for now: revert OPT_OUT after 2 seconds.
+                // TODO(b/491541162) find a better way to pass the temporary opt-out to the game
+                // process.
+                Handler(Looper.getMainLooper())
+                    .postDelayed(
+                        { setUserOption(pkg, PackageManager.VIRTUAL_GAMEPAD_USER_OPTION_UNSET) },
+                        2000,
+                    )
+            }
         }
         finish()
+    }
+
+    private fun setUserOption(packageName: String, option: Int) {
+        AppGlobals.getPackageManager().setVirtualGamepadUserOption(packageName, userId, option)
     }
 
     fun isGamepadDismissed(): Boolean =

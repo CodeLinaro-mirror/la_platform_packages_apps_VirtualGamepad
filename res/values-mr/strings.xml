@@ -26,8 +26,8 @@
   </string-array>
     <string name="label_gamepad_style" msgid="1542718986571188995">"गेमपॅडची शैली"</string>
   <string-array name="gamepad_style_items">
-    <item msgid="812586061304147600">"ट्विन स्टिक, इनलाइन"</item>
-    <item msgid="2842865123708624586">"ट्विन स्टिक, स्टॅगर्ड"</item>
+    <item msgid="6427033374051500762">"ट्विन स्टिक, इनलाइन"</item>
+    <item msgid="3695137406491092399">"ट्विन स्टिक, स्टॅगर्ड"</item>
   </string-array>
     <string name="label_gamepad_size" msgid="622658226522409740">"आकार"</string>
   <string-array name="gamepad_size_items">
@@ -35,6 +35,15 @@
     <item msgid="4729939113023531137">"मध्यम"</item>
     <item msgid="2035206024988565350">"मोठा"</item>
   </string-array>
+    <string name="description_haptics" msgid="4255683342015357067">"हॅप्टिक्स सेटिंग"</string>
     <string name="description_mode_button" msgid="134098723734776016">"मोड बटण"</string>
     <string name="description_joystick" msgid="5882281515287638189">"जॉयस्टिक"</string>
+    <string name="description_gamepad_style_selector" msgid="297072224066534053">"गेमपॅडची शैली निवडा"</string>
+    <string name="description_gamepad_size_selector" msgid="6024467919160938900">"गेमपॅडचा आकार निवडा"</string>
+    <string name="description_hide_gamepad" msgid="3966885363696260306">"गेमपॅड लपवा"</string>
+    <string name="hide_gamepad" msgid="9081921379818022648">"गेमपॅड लपवा"</string>
+    <string name="description_gamepad_style" msgid="170962546539192503">"गेमपॅड शैली मेनू उघडा."</string>
+    <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
+    <string name="haptics" msgid="1767688276155159411">"हॅप्टिक्स"</string>
+    <string name="description_checked" msgid="3645847096266326666">"निवडला"</string>
 </resources>

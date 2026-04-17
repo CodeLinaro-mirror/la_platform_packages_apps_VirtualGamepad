@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -42,6 +43,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.android.virtualgamepad.LocalGamepadState
 import com.android.virtualgamepad.R
+import com.android.virtualgamepad.ui.GamepadLayoutSpec
 import com.android.virtualgamepad.ui.LocalGamepadTheme
 import com.android.virtualgamepad.ui.LocalLayoutEditor
 import com.android.virtualgamepad.ui.theme.VirtualGamepadTheme
@@ -72,9 +74,10 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
 
     val density = with(LocalDensity.current) { 1.dp.toPx() }
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
+    val layoutSpec = GamepadLayoutSpec(theme)
 
-    val joystickBox = theme.getJoystickBox(screenWidthDp)
-    val joystickSize = theme.getJoystickSize()
+    val joystickBox = layoutSpec.computeJoystickBoxSize(screenWidthDp)
+    val joystickSize = layoutSpec.computeJoystickSize(screenWidthDp)
     val joystickRes = theme.getJoystickResource()
 
     val boxSizePx = with(LocalDensity.current) { joystickBox.dp.toPx() }
@@ -84,6 +87,33 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
     val rawDragOffsetPx = remember { mutableStateOf(Offset(0f, 0f)) }
     val boundedDragOffsetPx = remember { mutableStateOf(Offset(0f, 0f)) }
     val boundedDragOffsetDp = remember { mutableStateOf(Offset(0f, 0f)) }
+
+    // Haptic state
+    val isDragging = remember { mutableStateOf(false) }
+    val isHittingBounds = remember { mutableStateOf(false) }
+    val isFirstRun = remember { mutableStateOf(true) }
+
+    LaunchedEffect(isDragging.value) {
+        if (isFirstRun.value) {
+            // Skip the first run to prevent onReleased() when creating the joystick.
+            isFirstRun.value = false
+            return@LaunchedEffect
+        }
+        if (isDragging.value) {
+            if (theme.isHapticsEnabled) {
+                Haptics.onPressed(localView)
+            }
+        } else {
+            if (theme.isHapticsEnabled) {
+                Haptics.onReleased(localView)
+            }
+        }
+    }
+    LaunchedEffect(isHittingBounds.value) {
+        if (isHittingBounds.value && theme.isHapticsEnabled) {
+            Haptics.startBoundaryVibration(localView)
+        }
+    }
 
     // Layout editor
     val layoutEditor = LocalLayoutEditor.current
@@ -110,6 +140,10 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
         }
     }
 
+    fun updateBoundaryHaptics() {
+        isHittingBounds.value = rawDragOffsetPx.value.getDistance() >= maxDragRangePx / 2.0f
+    }
+
     fun addOffset(dragAmount: Offset) {
         rawDragOffsetPx.value += dragAmount
 
@@ -119,13 +153,16 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
         boundedDragOffsetDp.value = boundedDragOffsetPx.value / density
 
         updateJoystickState()
+        updateBoundaryHaptics()
     }
 
     fun resetOffset() {
         rawDragOffsetPx.value = Offset(0f, 0f)
         boundedDragOffsetPx.value = Offset(0f, 0f)
         boundedDragOffsetDp.value = Offset(0f, 0f)
+
         updateJoystickState()
+        updateBoundaryHaptics()
     }
 
     var containerModifier = modifier.size(joystickBox.dp)
@@ -175,7 +212,7 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
                             it.pointerInput(Unit) {
                                 detectDragGestures(
                                     onDragStart = { offset ->
-                                        Haptics.onPressed(localView)
+                                        isDragging.value = true
 
                                         // The offset is relative to the top-left corner of the
                                         // containing box, so we need to convert it to relative to
@@ -187,11 +224,11 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
                                     },
                                     onDragEnd = {
                                         resetOffset()
-                                        Haptics.onReleased(localView)
+                                        isDragging.value = false
                                     },
                                     onDragCancel = {
                                         resetOffset()
-                                        Haptics.onReleased(localView)
+                                        isDragging.value = false
                                     },
                                     onDrag = { change, dragAmount ->
                                         change.consume()
@@ -203,6 +240,12 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
                     }
         )
 
+        val joystickDescriptionRes =
+            if (joystickType == JoystickType.JOYSTICK_LEFT) {
+                R.string.description_left_joystick
+            } else {
+                R.string.description_right_joystick
+            }
         // Stick container to handle drag events. This avoids issues related to rotations of the
         // child views.
         Box(
@@ -214,7 +257,7 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
             Image(
                 modifier = Modifier.fillMaxSize(),
                 painter = painterResource(joystickRes),
-                contentDescription = stringResource(R.string.description_joystick),
+                contentDescription = stringResource(joystickDescriptionRes),
             )
         }
     }

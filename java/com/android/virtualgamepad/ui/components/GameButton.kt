@@ -17,6 +17,7 @@
 package com.android.virtualgamepad.ui.components
 
 import android.annotation.DrawableRes
+import android.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -36,8 +37,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import com.android.virtualgamepad.LocalGamepadState
-import com.android.virtualgamepad.R
 import com.android.virtualgamepad.model.GameButtonType
 import com.android.virtualgamepad.ui.LocalGamepadTheme
 import com.android.virtualgamepad.ui.LocalLayoutEditor
@@ -46,11 +47,15 @@ import kotlin.math.max
 @Composable
 internal fun GamePadButton(
     @DrawableRes buttonRes: Int,
+    @StringRes descriptionRes: Int,
     key: String,
     modifier: Modifier = Modifier,
     onButtonDown: () -> Unit = {},
     onButtonUp: () -> Unit = {},
     onClick: () -> Unit = {},
+    // Called when the button is clicked without detecting pressing. This can happen for
+    // accessibility or keyboard interactions.
+    onNonPressingClick: () -> Unit = {},
 ) {
 
     // Layout editor
@@ -106,48 +111,61 @@ internal fun GamePadButton(
             }
     }
     // End of layout editor logic
-
+    val description = stringResource(descriptionRes)
     Box(
         modifier =
             updatedModifier.clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick,
+                onClick = {
+                    onClick()
+                    if (!isPressed) {
+                        onNonPressingClick()
+                    }
+                },
             )
     ) {
         Image(
             modifier = Modifier.fillMaxSize(),
             painter = painterResource(buttonRes),
-            contentDescription = stringResource(R.string.description_mode_button),
+            contentDescription = description,
         )
     }
 }
 
 @Composable
-fun GameButton(
-    gameButtonType: GameButtonType,
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit = {},
-) {
+fun GameButton(gameButtonType: GameButtonType, modifier: Modifier = Modifier) {
     val key = gameButtonType.name
     val localView = LocalView.current
     val gamepadState = LocalGamepadState.current
     val theme = LocalGamepadTheme.current
     val buttonRes = theme.gameButtonResource(gameButtonType)
+    val buttonDescription = theme.gameButtonDescription(gameButtonType)
 
     GamePadButton(
         buttonRes,
+        buttonDescription,
         key,
         modifier,
         onButtonDown = {
             gamepadState?.onButtonDown(gameButtonType)
-            Haptics.onPressed(localView)
+            if (theme.isHapticsEnabled) {
+                Haptics.onPressed(localView)
+            }
         },
         onButtonUp = {
             gamepadState?.onButtonUp(gameButtonType)
-            Haptics.onReleased(localView)
+            if (theme.isHapticsEnabled) {
+                Haptics.onReleased(localView)
+            }
         },
-        onClick = onClick,
+        onNonPressingClick = {
+            gamepadState?.onButtonDown(gameButtonType)
+            // Add a small delay to simulate a tap. Games might not react correctly if the down
+            // event and the up event are too close to each other.
+            Thread.sleep(50)
+            gamepadState?.onButtonUp(gameButtonType)
+        },
     )
 }
 
@@ -156,9 +174,11 @@ fun SettingsButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
     val theme = LocalGamepadTheme.current
     val buttonRes = theme.settingsButtonResource()
+    val descriptionRes = theme.settingsButtonDescription()
 
     GamePadButton(
         buttonRes,
+        descriptionRes,
         "Settings",
         modifier,
         onButtonDown = {},
