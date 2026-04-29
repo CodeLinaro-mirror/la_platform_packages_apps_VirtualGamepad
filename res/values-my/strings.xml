@@ -32,18 +32,40 @@
     <string name="label_gamepad_size" msgid="622658226522409740">"အရွယ်အစား"</string>
   <string-array name="gamepad_size_items">
     <item msgid="7537897267679330793">"သေး"</item>
-    <item msgid="4729939113023531137">"အလယ်အလတ်"</item>
+    <item msgid="4729939113023531137">"လတ်"</item>
     <item msgid="2035206024988565350">"ကြီး"</item>
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"ထိတွေ့တုံ့ပြန်မှု ဆက်တင်"</string>
     <string name="description_mode_button" msgid="134098723734776016">"မုဒ်ခလုတ်"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"ဂိမ်းခလုတ်"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"ဘယ်ဘက် ဂိမ်းခလုတ်"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"ညာဘက် ဂိမ်းခလုတ်"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"A ခလုတ်"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"B ခလုတ်"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"X ခလုတ်"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Y ခလုတ်"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"L1 ခလုတ်"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"L2 ခလုတ်"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"L3 ခလုတ်"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"R1 ခလုတ်"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"R2 ခလုတ်"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"R3 ခလုတ်"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"D ခလုတ်ခုံ အပေါ်"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"D ခလုတ်ခုံ အောက်"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"D ခလုတ်ခုံ ဘယ်"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"D ခလုတ်ခုံ ညာ"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"မီနူးခလုတ်"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"ဆက်တင်များ ခလုတ်"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"ဂိမ်းခလုတ်ခုံ ပုံစံ ရွေးရန်"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"ဂိမ်းခလုတ်ခုံ အရွယ်အစား ရွေးရန်"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"ဂိမ်းခလုတ်ခုံ ဖျောက်ရန်"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"ဂိမ်းခလုတ်ခုံ ဖျောက်ရန်"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"ဂိမ်းခလုတ်ပုံစံ မီနူးကို ဖွင့်ရန်။"</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s - %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"ထိတွေ့တုံ့ပြန်မှု"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"ထိတွေ့တုံ့ပြန်မှု ဖွင့်ထားသည်"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"ထိတွေ့တုံ့ပြန်မှု ပိတ်ထားသည်"</string>
     <string name="description_checked" msgid="3645847096266326666">"အမှတ်ခြစ်ထားသည်"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"ယခု ဖျောက်ထားရန်"</string>
+    <string name="always_hide" msgid="2803132328640444142">"ဤဂိမ်းအတွက် အမြဲဖျောက်ထားရန်"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"ပကတိအသွင် ဂိမ်းခလုတ်ခုံကို ဖျောက်မလား"</string>
+    <!-- no translation found for hide_gamepad_sub_text (6179404555634726333) -->
+    <skip />
 </resources>
