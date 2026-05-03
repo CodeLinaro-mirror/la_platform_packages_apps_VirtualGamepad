@@ -39,6 +39,13 @@
     <string name="description_mode_button" msgid="134098723734776016">"മോഡ് ബട്ടൺ"</string>
     <string name="description_left_joystick" msgid="5406405195257229228">"ഇടത് ജോയ്‌സ്റ്റിക്ക്"</string>
     <string name="description_right_joystick" msgid="9073065621415451452">"വലത് ജോയ്‌സ്റ്റിക്ക്"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"%1$s മുകളിലേക്ക് നീക്കുക"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"%1$s താഴേക്ക് നീക്കുക"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"%1$s ഇടത്തേക്ക് നീക്കുക"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"%1$s വലത്തേക്ക് നീക്കുക"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"%1$s മധ്യഭാഗത്തേക്ക് നീക്കുക"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"മധ്യഭാഗത്ത്"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"നീക്കി"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"A ബട്ടൺ"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"B ബട്ടൺ"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"X ബട്ടൺ"</string>
@@ -66,6 +73,5 @@
     <string name="hide_for_now" msgid="3387621488459401371">"ഇപ്പോഴത്തേക്ക് മറയ്ക്കുക"</string>
     <string name="always_hide" msgid="2803132328640444142">"ഈ ഗെയിമിനായി എല്ലായ്‌പ്പോഴും മറയ്ക്കുക"</string>
     <string name="hide_gamepad_title" msgid="1648190198618593238">"വെർച്വൽ ഗെയിംപാഡ് മറയ്ക്കണോ?"</string>
-    <!-- no translation found for hide_gamepad_sub_text (6179404555634726333) -->
-    <skip />
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"വെർച്വൽ ഗെയിംപാഡ് ക്രമീകരണം മാറ്റാൻ, ക്രമീകരണത്തിലെ ആപ്പ് വിവരങ്ങളിലേക്ക് പോകുക."</string>
 </resources>
