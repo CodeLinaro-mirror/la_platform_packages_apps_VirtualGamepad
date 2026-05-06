@@ -38,9 +38,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.android.virtualgamepad.model.GameButtonType
@@ -87,10 +89,15 @@ fun Gamepad(
                 },
                 onGamepadDismissed = onGamepadDismissed,
             )
-            Row {
-                LeftControlPanel(modifier = Modifier.weight(1f))
-                Spacer(modifier = Modifier.width(gamepadTheme.getLeftRightSpacerWidth().dp))
-                RightControlPanel(modifier = Modifier.weight(1f))
+
+            // Force LTR for the gamepad control panels to keep the layout consistent with a
+            // physical gamepad (joystick on left, buttons on right).
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row {
+                    LeftControlPanel(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.width(gamepadTheme.getLeftRightSpacerWidth().dp))
+                    RightControlPanel(modifier = Modifier.weight(1f))
+                }
             }
         }
     }
