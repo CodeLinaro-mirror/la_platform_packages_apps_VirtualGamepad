@@ -16,8 +16,8 @@
 
 package com.android.virtualgamepad.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,12 +33,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.scrollBy
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.android.virtualgamepad.LocalGamepadState
@@ -78,10 +84,9 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
 
     val joystickBox = layoutSpec.computeJoystickBoxSize(screenWidthDp)
     val joystickSize = layoutSpec.computeJoystickSize(screenWidthDp)
-    val joystickRes = theme.getJoystickResource()
 
     val boxSizePx = with(LocalDensity.current) { joystickBox.dp.toPx() }
-    val maxDragRangePx = boxSizePx * 0.7f // TODO confirm this value
+    val maxDragRangePx = boxSizePx * 0.55f
 
     // Drag offset in pixels
     val rawDragOffsetPx = remember { mutableStateOf(Offset(0f, 0f)) }
@@ -197,19 +202,78 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
     }
     // End of layout editor logic
 
+    // Labels for accessibility
+    val joystickDescriptionRes =
+        if (joystickType == JoystickType.JOYSTICK_LEFT) {
+            R.string.description_left_joystick
+        } else {
+            R.string.description_right_joystick
+        }
+    val joystickDescription = stringResource(joystickDescriptionRes)
+
+    val actionUp = stringResource(R.string.action_joystick_up_template, joystickDescription)
+    val actionDown = stringResource(R.string.action_joystick_down_template, joystickDescription)
+    val actionLeft = stringResource(R.string.action_joystick_left_template, joystickDescription)
+    val actionRight = stringResource(R.string.action_joystick_right_template, joystickDescription)
+    val actionReset = stringResource(R.string.action_joystick_reset_template, joystickDescription)
+
+    val stateCentered = stringResource(R.string.state_joystick_centered)
+    val stateMoved = stringResource(R.string.state_joystick_moved)
+
     // Joystick container box
-    Box(modifier = containerModifier) {
+    Box(
+        modifier =
+            containerModifier
+                .semantics(mergeDescendants = true) {
+                    contentDescription = joystickDescription
+                    stateDescription =
+                        if (boundedDragOffsetPx.value == Offset(0f, 0f)) stateCentered
+                        else stateMoved
+                    scrollBy { x, y ->
+                        addOffset(Offset(x, y))
+                        true
+                    }
+                    customActions =
+                        listOf(
+                            CustomAccessibilityAction(actionUp) {
+                                resetOffset()
+                                addOffset(Offset(0f, -maxDragRangePx / 2.0f))
+                                true
+                            },
+                            CustomAccessibilityAction(actionDown) {
+                                resetOffset()
+                                addOffset(Offset(0f, maxDragRangePx / 2.0f))
+                                true
+                            },
+                            CustomAccessibilityAction(actionLeft) {
+                                resetOffset()
+                                addOffset(Offset(-maxDragRangePx / 2.0f, 0f))
+                                true
+                            },
+                            CustomAccessibilityAction(actionRight) {
+                                resetOffset()
+                                addOffset(Offset(maxDragRangePx / 2.0f, 0f))
+                                true
+                            },
+                            CustomAccessibilityAction(actionReset) {
+                                resetOffset()
+                                true
+                            },
+                        )
+                }
+                .focusable()
+    ) {
         // Background area
         Box(
             modifier =
                 Modifier.size(joystickBox.dp)
                     .clip(CircleShape)
-                    .background(theme.joystickBackgroundColor)
-                    .let {
+                    .background(Brush.linearGradient(theme.joystickBackgroundColors))
+                    .let { baseModifier ->
                         if (moving or resizing) {
-                            it
+                            baseModifier
                         } else {
-                            it.pointerInput(Unit) {
+                            baseModifier.pointerInput(Unit) {
                                 detectDragGestures(
                                     onDragStart = { offset ->
                                         isDragging.value = true
@@ -240,12 +304,6 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
                     }
         )
 
-        val joystickDescriptionRes =
-            if (joystickType == JoystickType.JOYSTICK_LEFT) {
-                R.string.description_left_joystick
-            } else {
-                R.string.description_right_joystick
-            }
         // Stick container to handle drag events. This avoids issues related to rotations of the
         // child views.
         Box(
@@ -254,11 +312,7 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
                     .size(joystickSize.dp)
                     .offset(x = boundedDragOffsetDp.value.x.dp, y = boundedDragOffsetDp.value.y.dp)
         ) {
-            Image(
-                modifier = Modifier.fillMaxSize(),
-                painter = painterResource(joystickRes),
-                contentDescription = stringResource(joystickDescriptionRes),
-            )
+            StickView(modifier = Modifier.fillMaxSize())
         }
     }
 }

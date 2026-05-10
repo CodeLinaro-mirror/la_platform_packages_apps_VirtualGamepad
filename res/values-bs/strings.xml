@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Postavka haptike"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Dugme za način rada"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Džojstik"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Lijevi džojstik"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Desni džojstik"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"Pomicanje %1$s nagore"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"Pomicanje %1$s nadolje"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"Još %1$s potez(a)"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"Pomicanje %1$s udesno"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"Centriranje %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"Centrirano"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Premješteno"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Dugme A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Dugme B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Dugme X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Dugme Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Dugme L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Dugme L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Dugme L3"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Dugme R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Dugme R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Dugme R3"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Dugme za smjer nagore"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Dugme za smjer nadolje"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Dugme za smjer ulijevo"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Dugme za smjer udesno"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Dugme za meni"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Dugme za postavke"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Odabir stila kontrolera"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Odabir veličine kontrolera"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Sakrivanje kontrolera za igre"</string>
-    <string name="hide_gamepad" msgid="9081921379818022648">"Sakrivanje kontrolera za igre"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Otvaranje menija stilova kontrolera."</string>
+    <string name="hide_gamepad" msgid="9081921379818022648">"Sakrij kontroler"</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Haptika"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Haptika je uključena"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Haptika je isključena"</string>
     <string name="description_checked" msgid="3645847096266326666">"Označeno"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Sakrij za sada"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Uvijek sakrij za ovu igru"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Sakriti virtuelni kontroler?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"Da promijenite postavke virtuelnog kontrolera, idite u informacije o aplikaciji u Postavkama."</string>
 </resources>

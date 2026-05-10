@@ -26,8 +26,8 @@
   </string-array>
     <string name="label_gamepad_style" msgid="1542718986571188995">"Стил џојпеда"</string>
   <string-array name="gamepad_style_items">
-    <item msgid="6427033374051500762">"Два џојстика, у линији"</item>
-    <item msgid="3695137406491092399">"Два џојстика, размакнути"</item>
+    <item msgid="6427033374051500762">"Два џојстика, паралелно"</item>
+    <item msgid="3695137406491092399">"Два џојстика, један изнад другог"</item>
   </string-array>
     <string name="label_gamepad_size" msgid="622658226522409740">"Величина"</string>
   <string-array name="gamepad_size_items">
@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Подешавање хаптике"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Дугме за режим"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Џојстик"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Леви џојстик"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Десни џојстик"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"Помери %1$s нагоре"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"Помери %1$s надоле"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"Помери %1$s налево"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"Помери %1$s надесно"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"Центрирај %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"Центрирано"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Померено"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Дугме A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Дугме B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Дугме X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Дугме Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Дугме L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Дугме L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Дугме L3"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Дугме R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Дугме R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Дугме R3"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Навигационо дугме за кретање нагоре"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Навигационо дугме за кретање надоле"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Навигационо дугме за кретање налево"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Навигационо дугме за кретање надесно"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Дугме менија"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Дугме Подешавања"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Избор стила џојпеда"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Избор величине џојпеда"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Сакриј џојпед"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Сакриј џојпед"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Отворите мени за стил џојпеда."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Повратне информације о хаптици"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Хаптика је укључена"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Хаптика је искључена"</string>
     <string name="description_checked" msgid="3645847096266326666">"Означено"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Сакриј за сада"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Увек сакриј за ову игру"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Желите да сакријете виртуелни џојпед?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"Да бисте променили подешавања виртуелног џојпеда, идите у информације о апликацији у Подешавањима."</string>
 </resources>

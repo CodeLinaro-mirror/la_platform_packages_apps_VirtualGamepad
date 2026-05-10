@@ -26,7 +26,7 @@
   </string-array>
     <string name="label_gamepad_style" msgid="1542718986571188995">"Стил на геймпада"</string>
   <string-array name="gamepad_style_items">
-    <item msgid="6427033374051500762">"Два стика, вградени"</item>
+    <item msgid="6427033374051500762">"Два стика, паралелни"</item>
     <item msgid="3695137406491092399">"Два стика, разположени шахматно"</item>
   </string-array>
     <string name="label_gamepad_size" msgid="622658226522409740">"Размер"</string>
@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Настройка за осезателната обратна връзка"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Бутон за режима"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Джойстик"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Джойстик – Ляво"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Джойстик – Дясно"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"Преместване на %1$s нагоре"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"Преместване на %1$s надолу"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"Преместване на %1$s наляво"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"Преместване на %1$s надясно"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"Центриране на %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"Центрирано"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Преместено"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Бутон A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Бутон B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Бутон X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Бутон Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Бутон L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Бутон L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Бутон L3"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Бутон R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Бутон R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Бутон R3"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Контролен пад – горе"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Контролен пад – долу"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Контролен пад – ляво"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Контролен пад – дясно"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Бутон за меню"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Бутон за настройки"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Изберете стил на геймпада"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Изберете размер на геймпада"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Скриване на геймпада"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Скриване на геймпада"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Отваряне на менюто за стилове на геймпада."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Осезателна обратна връзка"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Осезателната обратна връзка е включена"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Осезателната обратна връзка е изключена"</string>
     <string name="description_checked" msgid="3645847096266326666">"С отметка"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Скриване засега"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Винаги да се скрива за тази игра"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Да се скрие ли виртуалният геймпад?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"За да промените настройките на виртуалния геймпад, отворете информацията за приложението в „Настройки“."</string>
 </resources>

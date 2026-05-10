@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Параметр \"Тактильная обратная связь\""</string>
     <string name="description_mode_button" msgid="134098723734776016">"Кнопка режима"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Джойстик"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Левый джойстик"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Правый джойстик"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"%1$s: движение вверх"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"%1$s: движение вниз"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"%1$s: движение влево"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"%1$s: движение вправо"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"%1$s: по центру"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"По центру"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Совершено движение"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Кнопка A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Кнопка B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Кнопка X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Кнопка Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Кнопка L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Кнопка L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Кнопка L3"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Кнопка R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Кнопка R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Кнопка R3"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Кнопка вверх"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Кнопка вниз"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Кнопка влево"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Кнопка вправо"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Кнопка \"Меню\""</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Кнопка \"Настройки\"."</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Выберите стиль геймпада"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Выберите размер геймпада"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Скрыть геймпад"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Скрыть геймпад"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Открыть меню стиля геймпада."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
-    <string name="haptics" msgid="1767688276155159411">"Тактильная обратная связь"</string>
+    <string name="haptics" msgid="1767688276155159411">"Виброотклик"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Виброотклик включен"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Виброотклик отключен"</string>
     <string name="description_checked" msgid="3645847096266326666">"Выбрано"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Скрыть"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Всегда скрывать в этой игре"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Скрыть виртуальный геймпад?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"Чтобы изменить параметры виртуального геймпада, откройте сведения о приложении в настройках."</string>
 </resources>

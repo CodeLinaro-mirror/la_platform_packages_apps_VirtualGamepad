@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Nastavenie hmatovej odozvy"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Tlačidlo režimu"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Joystick"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Ľavý joystick"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Pravý joystick"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"Presunúť %1$s nahor"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"Presunúť %1$s nadol"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"Presunúť %1$s doľava"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"Presunúť %1$s doprava"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"Vycentrovať %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"Vycentrované"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Presunuté"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Tlačidlo A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Tlačidlo B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Tlačidlo X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Tlačidlo Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Tlačidlo L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Tlačidlo L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Tlačidlo L2"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Tlačidlo R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Tlačidlo R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Tlačidlo R2"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Krížový ovládač nahor"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Krížový ovládač nadol"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Krížový ovládač doľava"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Krížový ovládač doprava"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Tlačidlo ponuky"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Tlačidlo nastavení"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Vyberte štýl gamepadu"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Vyberte veľkosť gamepadu"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Skryť gamepad"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Skryť gamepad"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Otvoriť ponuku štýlu gamepadu."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Hmatová odozva"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Hmatová odozva je zapnutá"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Hmatová odozva je vypnutá"</string>
     <string name="description_checked" msgid="3645847096266326666">"Začiarknuté"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Nateraz skryť"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Vždy skrývať pre túto hru"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Chcete virtuálny gamepad skryť?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"Ak chcete zmeniť nastavenia virtuálneho gamepadu, prejdite v Nastaveniach do informácií o aplikácii."</string>
 </resources>

@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Snertisvörunarstilling"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Hnappur fyrir stillingu"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Stýripinni"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Vinstri stýripinni"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Hægri stýripinni"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"Færa %1$s upp"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"Færa %1$s niður"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"Færa %1$s til vinstri"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"Færa %1$s til hægri"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"Miðja %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"Miðjað"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Fært"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"A-hnappur"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"B-hnappur"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"X-hnappur"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Y-hnappur"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"L1-hnappur"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"L2-hnappur"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"L3-hnappur"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"R1-hnappur"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"R2-hnappur"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"R3-hnappur"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"Upp á stýrifleti"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"Niður á stýrifleti"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"Til vinstri á stýrifleti"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"Til hægri á stýrifleti"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Valmyndarhnappur"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Stillingahnappur"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Velja stíl leikjafjarstýringar"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Velja stærð leikjafjarstýringar"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Fela leikjafjarstýringu"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Fela leikjafjarstýringu"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Opna valmynd í leikjafjarstýringarstíl."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Snertisvörun"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Kveikt á snertisvörun"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Slökkt á snertisvörun"</string>
     <string name="description_checked" msgid="3645847096266326666">"Valið"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Fela í bili"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Alltaf fela fyrir þennan leik"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Fela sýndarleikjafjarstýringuna?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"Opnaðu forritsupplýsingar í stillingum til að breyta stillingum sýndarleikjatölvu."</string>
 </resources>

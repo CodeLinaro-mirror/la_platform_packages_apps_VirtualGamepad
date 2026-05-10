@@ -26,8 +26,8 @@
   </string-array>
     <string name="label_gamepad_style" msgid="1542718986571188995">"游戏手柄样式"</string>
   <string-array name="gamepad_style_items">
-    <item msgid="6427033374051500762">"双摇杆，并排"</item>
-    <item msgid="3695137406491092399">"双摇杆，错位"</item>
+    <item msgid="6427033374051500762">"双摇杆，并排式"</item>
+    <item msgid="3695137406491092399">"双摇杆，交错式"</item>
   </string-array>
     <string name="label_gamepad_size" msgid="622658226522409740">"大小"</string>
   <string-array name="gamepad_size_items">
@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"触感反馈设置"</string>
     <string name="description_mode_button" msgid="134098723734776016">"模式按钮"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"操纵杆"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"左操纵杆"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"右操纵杆"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"上移%1$s"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"下移%1$s"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"左移%1$s"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"右移%1$s"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"居中%1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"已居中"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"已移动"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"A 按钮"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"B 按钮"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"X 按钮"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Y 按钮"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"L1 按钮"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"L2 按钮"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"L3 按钮"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"R1 按钮"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"R2 按钮"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"R3 按钮"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"向上方向键"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"向下方向键"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"向左方向键"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"向右方向键"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"菜单按钮"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"“设置”按钮"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"选择游戏手柄样式"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"选择游戏手柄大小"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"隐藏游戏手柄"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"隐藏游戏手柄"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"打开游戏手柄样式菜单。"</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"触感反馈"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"触感反馈已开启"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"触感反馈已关闭"</string>
     <string name="description_checked" msgid="3645847096266326666">"已选中"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"暂时隐藏"</string>
+    <string name="always_hide" msgid="2803132328640444142">"始终隐藏此游戏的虚拟游戏手柄"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"隐藏虚拟游戏手柄？"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"如要更改虚拟游戏手柄设置，请前往“设置”中的应用信息。"</string>
 </resources>

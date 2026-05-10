@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"Setelan Haptik"</string>
     <string name="description_mode_button" msgid="134098723734776016">"Tombol mode"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"Joystick"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"Joystick Kiri"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"Joystick Kanan"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"Pindahkan %1$s ke Atas"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"Pindahkan %1$s ke Bawah"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"Pindahkan %1$s ke Kiri"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"Pindahkan %1$s ke Kanan"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"Tengahkan %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"Tengah"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"Dipindahkan"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"Tombol A"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"Tombol B"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"Tombol X"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Tombol Y"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"Tombol L1"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"Tombol L2"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"Tombol L3"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"Tombol R1"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"Tombol R2"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"Tombol R3"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"D-pad Atas"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"D-pad Bawah"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"D-pad Kiri"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"D-pad Kanan"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"Tombol Menu"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"Tombol Setelan"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"Pilih Gaya Gamepad"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"Pilih Ukuran Gamepad"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"Sembunyikan Gamepad"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"Sembunyikan Gamepad"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"Buka menu gaya gamepad."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"Haptik"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"Haptik Aktif"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"Haptik Nonaktif"</string>
     <string name="description_checked" msgid="3645847096266326666">"Sudah diperiksa"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"Sembunyikan dulu"</string>
+    <string name="always_hide" msgid="2803132328640444142">"Selalu sembunyikan untuk game ini"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"Sembunyikan gamepad virtual?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"Untuk mengubah setelan gamepad virtual, buka info aplikasi di Setelan."</string>
 </resources>

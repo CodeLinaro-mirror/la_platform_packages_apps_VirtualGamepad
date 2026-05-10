@@ -37,13 +37,41 @@
   </string-array>
     <string name="description_haptics" msgid="4255683342015357067">"ஹாப்டிக்ஸ் அமைப்பு"</string>
     <string name="description_mode_button" msgid="134098723734776016">"மோட் பட்டன்"</string>
-    <string name="description_joystick" msgid="5882281515287638189">"ஜாய்ஸ்டிக்"</string>
+    <string name="description_left_joystick" msgid="5406405195257229228">"இடது ஜாய்ஸ்டிக்"</string>
+    <string name="description_right_joystick" msgid="9073065621415451452">"வலது ஜாய்ஸ்டிக்"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"%1$s ஐ மேலே நகர்த்தும்"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"%1$s ஐக் கீழே நகர்த்தும்"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"%1$s ஐ இடதுபுறம் நகர்த்தும்"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"%1$s ஐ வலதுபுறம் நகர்த்தும்"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"%1$s ஐ நடுவில் வைக்கும்"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"நடுவில் வைக்கப்பட்டது"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"நகர்த்தப்பட்டது"</string>
+    <string name="description_game_button_a" msgid="565020166602556927">"A பட்டன்"</string>
+    <string name="description_game_button_b" msgid="2334214701613606265">"B பட்டன்"</string>
+    <string name="description_game_button_x" msgid="646518634176999799">"X பட்டன்"</string>
+    <string name="description_game_button_y" msgid="3090300453669663980">"Y பட்டன்"</string>
+    <string name="description_game_button_l1" msgid="8475754862453977141">"L1 பட்டன்"</string>
+    <string name="description_game_button_l2" msgid="466582867693098789">"L2 பட்டன்"</string>
+    <string name="description_game_button_l3" msgid="3316463141263227183">"L3 பட்டன்"</string>
+    <string name="description_game_button_r1" msgid="5242858818263311317">"R1 பட்டன்"</string>
+    <string name="description_game_button_r2" msgid="7382666063820434694">"R2 பட்டன்"</string>
+    <string name="description_game_button_r3" msgid="4479373295349888209">"R3 பட்டன்"</string>
+    <string name="description_game_button_dpad_up" msgid="2715921095782428378">"டி-பேட் மேற்புற பட்டன்"</string>
+    <string name="description_game_button_dpad_down" msgid="1858088218437888724">"டி-பேட் கீழ்ப்புற பட்டன்"</string>
+    <string name="description_game_button_dpad_left" msgid="8393335206810345172">"டி-பேட் இடதுபுற பட்டன்"</string>
+    <string name="description_game_button_dpad_right" msgid="2000128117333892742">"டி-பேட் வலதுபுற பட்டன்"</string>
+    <string name="description_game_button_menu" msgid="8541271480908458336">"மெனு பட்டன்"</string>
+    <string name="description_game_button_settings" msgid="5844119343547223522">"அமைப்புகள் பட்டன்"</string>
     <string name="description_gamepad_style_selector" msgid="297072224066534053">"கேம்பேட் ஸ்டைலைத் தேர்வுசெய்யலாம்"</string>
     <string name="description_gamepad_size_selector" msgid="6024467919160938900">"கேம்பேட் அளவைத் தேர்வுசெய்யலாம்"</string>
-    <string name="description_hide_gamepad" msgid="3966885363696260306">"கேம்பேடை மறைக்கும்"</string>
     <string name="hide_gamepad" msgid="9081921379818022648">"கேம்பேடை மறை"</string>
-    <string name="description_gamepad_style" msgid="170962546539192503">"கேம்பேட் ஸ்டைல் மெனுவைத் திறக்கும்."</string>
     <string name="template_gamepad_style_text" msgid="7553801998279684500">"%1$s | %2$s"</string>
     <string name="haptics" msgid="1767688276155159411">"ஹாப்டிக்ஸ்"</string>
+    <string name="haptics_on" msgid="9206660300904569349">"ஹாப்டிக்ஸ் ஆன் செய்யப்பட்டுள்ளது"</string>
+    <string name="haptics_off" msgid="8201627856207321040">"ஹாப்டிக்ஸ் ஆஃப் செய்யப்பட்டுள்ளது"</string>
     <string name="description_checked" msgid="3645847096266326666">"தேர்வுசெய்யப்பட்டுள்ளது"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"இப்போதைக்கு மறை"</string>
+    <string name="always_hide" msgid="2803132328640444142">"இந்த கேமிற்கு எப்போதும் மறை"</string>
+    <string name="hide_gamepad_title" msgid="1648190198618593238">"விர்ச்சுவல் கேம்பேடை மறைக்கவா?"</string>
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"விர்ச்சுவல் கேம்பேட் அமைப்புகளை மாற்ற, அமைப்புகளில் ‘ஆப்ஸ் தகவல்’ என்பதற்குச் செல்லவும்."</string>
 </resources>
