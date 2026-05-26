@@ -39,6 +39,13 @@
     <string name="description_mode_button" msgid="134098723734776016">"دکمه حالت"</string>
     <string name="description_left_joystick" msgid="5406405195257229228">"دسته کنترل چپ"</string>
     <string name="description_right_joystick" msgid="9073065621415451452">"دسته کنترل راست"</string>
+    <string name="action_joystick_up_template" msgid="6344573271659906192">"انتقال %1$s به بالا"</string>
+    <string name="action_joystick_down_template" msgid="1348966998518765705">"انتقال %1$s به پایین"</string>
+    <string name="action_joystick_left_template" msgid="8981316990147160524">"انتقال %1$s به چپ"</string>
+    <string name="action_joystick_right_template" msgid="6258712553461029353">"انتقال %1$s به راست"</string>
+    <string name="action_joystick_reset_template" msgid="2499677048006875698">"هم‌تراز کردن %1$s"</string>
+    <string name="state_joystick_centered" msgid="8662951067258244582">"هم‌تراز شد"</string>
+    <string name="state_joystick_moved" msgid="2123228054601972189">"منتقل شد"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"دکمه A"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"دکمه B"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"دکمه X"</string>
@@ -63,9 +70,8 @@
     <string name="haptics_on" msgid="9206660300904569349">"فناوری لمسی روشن است"</string>
     <string name="haptics_off" msgid="8201627856207321040">"فناوری لمسی خاموش است"</string>
     <string name="description_checked" msgid="3645847096266326666">"علامت‌خورده"</string>
-    <string name="hide_for_now" msgid="3387621488459401371">"فعلاً پنهان شود"</string>
-    <string name="always_hide" msgid="2803132328640444142">"همیشه برای این بازی پنهان شود"</string>
+    <string name="hide_for_now" msgid="3387621488459401371">"فعلاً پنهان کردن"</string>
+    <string name="always_hide" msgid="2803132328640444142">"همیشه پنهان بودن برای این بازی"</string>
     <string name="hide_gamepad_title" msgid="1648190198618593238">"پد بازی مجازی پنهان شود؟"</string>
-    <!-- no translation found for hide_gamepad_sub_text (6179404555634726333) -->
-    <skip />
+    <string name="hide_gamepad_sub_text" msgid="6179404555634726333">"برای تغییر تنظیمات پد بازی مجازی، به اطلاعات برنامه در «تنظیمات» بروید."</string>
 </resources>
