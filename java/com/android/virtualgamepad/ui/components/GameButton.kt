@@ -143,7 +143,7 @@ internal fun GamePadButton(
 }
 
 @Composable
-fun GameButton(gameButtonType: GameButtonType, modifier: Modifier = Modifier) {
+internal fun GameButton(gameButtonType: GameButtonType, modifier: Modifier = Modifier) {
     val key = gameButtonType.name
     val localView = LocalView.current
     val gamepadState = LocalGamepadState.current
@@ -185,7 +185,7 @@ fun GameButton(gameButtonType: GameButtonType, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun SettingsButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun SettingsButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
 
     val theme = LocalGamepadTheme.current
 

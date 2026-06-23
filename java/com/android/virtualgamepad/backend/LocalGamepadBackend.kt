@@ -58,7 +58,7 @@ class LocalGamepadBackend : GamepadBackend {
         var left: Boolean = false,
         var right: Boolean = false,
     ) {
-        fun getHatX(): Float {
+        internal fun getHatX(): Float {
             return when {
                 left -> -1.0f
                 right -> 1.0f
@@ -66,7 +66,7 @@ class LocalGamepadBackend : GamepadBackend {
             }
         }
 
-        fun getHatY(): Float {
+        internal fun getHatY(): Float {
             return when {
                 up -> -1.0f
                 down -> 1.0f

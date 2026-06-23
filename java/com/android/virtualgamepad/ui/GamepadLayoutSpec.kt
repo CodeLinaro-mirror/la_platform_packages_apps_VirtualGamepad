@@ -43,16 +43,16 @@ class GamepadLayoutSpec(private val gamepadTheme: GamepadTheme) {
 
     fun getFunctionButtonHeight() = 48
 
-    fun panelRounding() = .5f
+    internal fun panelRounding() = .5f
 
-    fun panelX() =
+    internal fun panelX() =
         when (gamepadTheme.size) {
             GamepadSize.LARGE -> 1.25f
             GamepadSize.MEDIUM -> 1.18f
             GamepadSize.SMALL -> 1.12f
         }
 
-    fun panelY() = .25f
+    internal fun panelY() = .25f
 
     fun getRoundButtonSize(screenWidthDp: Int) =
         when (gamepadTheme.size) {
@@ -61,7 +61,7 @@ class GamepadLayoutSpec(private val gamepadTheme: GamepadTheme) {
             GamepadSize.SMALL -> 56
         }.adjust(screenWidthDp)
 
-    fun getTopFunctionMargin(screenWidthDp: Int) = 32.adjust(screenWidthDp)
+    internal fun getTopFunctionMargin(screenWidthDp: Int) = 32.adjust(screenWidthDp)
 
     private fun getShoulderButtonSize(screenWidthDp: Int) =
         when (gamepadTheme.size) {
@@ -122,7 +122,7 @@ class GamepadLayoutSpec(private val gamepadTheme: GamepadTheme) {
         return 88.adjust(screenWidthDp)
     }
 
-    fun componentMargin(screenWidthDp: Int): Int {
+    internal fun componentMargin(screenWidthDp: Int): Int {
         return 8.adjust(screenWidthDp)
     }
 

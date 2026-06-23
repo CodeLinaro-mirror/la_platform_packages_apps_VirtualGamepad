@@ -33,21 +33,21 @@ class GamepadState(val backend: GamepadBackend? = null) {
         var rz = 0.0f
     }
 
-    fun onButtonDown(button: GameButtonType) {
+    internal fun onButtonDown(button: GameButtonType) {
         backend?.onButtonDown(button)
     }
 
-    fun onButtonUp(button: GameButtonType) {
+    internal fun onButtonUp(button: GameButtonType) {
         backend?.onButtonUp(button)
     }
 
-    fun onLeftJoystickChanged(x: Float, y: Float) {
+    internal fun onLeftJoystickChanged(x: Float, y: Float) {
         JoyStickState.x = x
         JoyStickState.y = y
         backend?.onLeftJoystick(x, y)
     }
 
-    fun onRightJoystickChanged(z: Float, rz: Float) {
+    internal fun onRightJoystickChanged(z: Float, rz: Float) {
         JoyStickState.z = z
         JoyStickState.rz = rz
         backend?.onRightJoystick(z, rz)

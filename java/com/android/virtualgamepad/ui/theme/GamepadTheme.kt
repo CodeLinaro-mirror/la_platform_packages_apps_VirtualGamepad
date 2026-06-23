@@ -55,7 +55,7 @@ class GamepadTheme(
         colorTheme: GamepadColorTheme = this.colorTheme,
     ): GamepadTheme = GamepadTheme(isHapticsEnabled, size, style, colorTheme)
 
-    fun getLeftRightSpacerWidth() = 32
+    internal fun getLeftRightSpacerWidth() = 32
 
     val backgroundColor =
         when (colorTheme) {
@@ -91,7 +91,7 @@ class GamepadTheme(
         return colorTheme == GamepadColorTheme.LIGHT
     }
 
-    fun dialogTitleStyle(): TextStyle {
+    internal fun dialogTitleStyle(): TextStyle {
         val color =
             if (isLightTheme()) {
                 Gray31
@@ -106,7 +106,7 @@ class GamepadTheme(
         )
     }
 
-    fun dialogSubtitleStyle(): TextStyle {
+    internal fun dialogSubtitleStyle(): TextStyle {
         return TextStyle(
             fontSize = 14.sp,
             lineHeight = 20.sp,
@@ -115,7 +115,7 @@ class GamepadTheme(
         )
     }
 
-    fun dialogBodyStyle(): TextStyle {
+    internal fun dialogBodyStyle(): TextStyle {
         val color =
             if (isLightTheme()) {
                 Gray31
@@ -130,7 +130,7 @@ class GamepadTheme(
         )
     }
 
-    fun dialogColor(): Color {
+    internal fun dialogColor(): Color {
         return if (isLightTheme()) {
             WhiteFF
         } else {
@@ -138,7 +138,7 @@ class GamepadTheme(
         }
     }
 
-    fun dialogIconTint(): Color {
+    internal fun dialogIconTint(): Color {
         return if (isLightTheme()) {
             Gray31
         } else {
@@ -146,7 +146,7 @@ class GamepadTheme(
         }
     }
 
-    fun dialogHeaderStyle(): TextStyle {
+    internal fun dialogHeaderStyle(): TextStyle {
         val color =
             if (isLightTheme()) {
                 Gray31
@@ -161,7 +161,7 @@ class GamepadTheme(
         )
     }
 
-    fun dropdownItemTint(): Color {
+    internal fun dropdownItemTint(): Color {
         return if (isLightTheme()) {
             Gray31
         } else {
@@ -169,7 +169,7 @@ class GamepadTheme(
         }
     }
 
-    fun dropDownItemStyle(): TextStyle {
+    internal fun dropDownItemStyle(): TextStyle {
         val color =
             if (isLightTheme()) {
                 Gray31
@@ -184,7 +184,7 @@ class GamepadTheme(
         )
     }
 
-    fun dropdownColor(): Color {
+    internal fun dropdownColor(): Color {
         return if (isLightTheme()) {
             GrayFA
         } else {
@@ -193,7 +193,7 @@ class GamepadTheme(
     }
 
     @DrawableRes
-    fun brandPlaceholderResource(): Int {
+    internal fun brandPlaceholderResource(): Int {
         return if (isLightTheme()) {
             R.drawable.placeholder_brand
         } else {
@@ -202,7 +202,7 @@ class GamepadTheme(
     }
 
     @DrawableRes
-    fun getJoystickResource(): Int {
+    internal fun getJoystickResource(): Int {
         return if (isLightTheme()) {
             R.drawable.stick
         } else {

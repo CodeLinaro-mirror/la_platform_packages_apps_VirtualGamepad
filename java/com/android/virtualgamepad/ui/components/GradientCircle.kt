@@ -27,7 +27,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-enum class GradientType {
+enum internal class GradientType {
     RADIAL,
     LINEAR,
 }
@@ -45,7 +45,7 @@ enum class GradientType {
  * @param modifier The modifier to be applied to the component.
  */
 @Composable
-fun GradientCircle(
+internal fun GradientCircle(
     colors: List<Color>,
     startPoint: Offset = Offset.Zero,
     endPoint: Offset = Offset.Zero,
@@ -121,7 +121,7 @@ fun GradientCircle(
 
 @Preview
 @Composable
-fun GradientCirclePreview() {
+internal fun GradientCirclePreview() {
     GradientCircle(
         colors = listOf(Color.White, Color.Blue),
         startPoint = Offset(0.5f, -0.5f),

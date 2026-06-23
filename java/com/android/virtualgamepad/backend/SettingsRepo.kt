@@ -28,14 +28,14 @@ class SettingsRepo(
     private val sharedPreferences: SharedPreferences,
 ) {
 
-    fun setGamepadTheme(gamepadTheme: GamepadTheme) {
+    internal fun setGamepadTheme(gamepadTheme: GamepadTheme) {
         setHapticsEnabled(gamepadTheme.isHapticsEnabled)
         setGamepadColorTheme(gamepadTheme.colorTheme)
         setGamepadSize(gamepadTheme.size)
         setGamepadStyle(gamepadTheme.style)
     }
 
-    fun getGamepadTheme(): GamepadTheme {
+    internal fun getGamepadTheme(): GamepadTheme {
         return GamepadTheme(
             isHapticsEnabled = isHapticsEnabled(),
             size = getGamepadSize(),

@@ -35,14 +35,14 @@ class LayoutEditor() : Parcelable {
     val offsetPx = mutableStateMapOf<String, Offset>().withDefault { Offset(0f, 0f) }
     val scale = mutableStateMapOf<String, Float>().withDefault { 1f }
 
-    fun reset() {
+    internal fun reset() {
         offsetPx.clear()
         scale.clear()
     }
 
     // TODO we shouldn't use parcel to store persistent data. This is just a temporary solution.
     // Use serialization instead.
-    fun save(sharedPref: SharedPreferences?) {
+    internal fun save(sharedPref: SharedPreferences?) {
         sharedPref ?: return
         with(sharedPref.edit()) {
             val parcel = Parcel.obtain()
@@ -87,7 +87,7 @@ class LayoutEditor() : Parcelable {
         readFromParcel(parcel)
     }
 
-    fun readFromParcel(parcel: Parcel) {
+    internal fun readFromParcel(parcel: Parcel) {
         moving = parcel.readBoolean()
         resizing = parcel.readBoolean()
         parcel.readBundle()!!.also { bundle ->

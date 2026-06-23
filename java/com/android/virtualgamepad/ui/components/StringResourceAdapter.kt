@@ -39,7 +39,7 @@ object StringResourceAdapter {
         }
     }
 
-    fun colorThemeIndex(gamepadColorTheme: GamepadColorTheme): Int {
+    internal fun colorThemeIndex(gamepadColorTheme: GamepadColorTheme): Int {
         return when (gamepadColorTheme) {
             GamepadColorTheme.LIGHT -> COLOR_THEME_INDEX_LIGHT
             GamepadColorTheme.DARK -> COLOR_THEME_INDEX_DARK
