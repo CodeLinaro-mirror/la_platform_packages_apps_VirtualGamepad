@@ -42,7 +42,7 @@ import com.android.virtualgamepad.ui.LocalGamepadTheme
  * @param cornerX the Y coordinate for the rounded corner. The range is [-1, 1].
  */
 @Composable
-fun PanelBackground(
+internal fun PanelBackground(
     modifier: Modifier,
     isPointOnRight: Boolean,
     rounding: Float,

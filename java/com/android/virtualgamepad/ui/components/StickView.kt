@@ -37,7 +37,7 @@ import com.android.virtualgamepad.ui.theme.VirtualGamepadTheme
  * based on the current [GamepadTheme].
  */
 @Composable
-fun StickView(modifier: Modifier = Modifier) {
+internal fun StickView(modifier: Modifier = Modifier) {
     val theme = LocalGamepadTheme.current
     val isLight = theme.isLightTheme()
 
@@ -71,7 +71,7 @@ fun StickView(modifier: Modifier = Modifier) {
 
 @Preview(showBackground = true, widthDp = 200, heightDp = 200)
 @Composable
-fun StickViewPreview() {
+internal fun StickViewPreview() {
     VirtualGamepadTheme {
         Box(modifier = Modifier.size(200.dp), contentAlignment = Alignment.Center) {
             StickView(modifier = Modifier.size(100.dp))
@@ -81,7 +81,7 @@ fun StickViewPreview() {
 
 @Preview(showBackground = true, widthDp = 200, heightDp = 200)
 @Composable
-fun StickViewDarkPreview() {
+internal fun StickViewDarkPreview() {
     val gamepadTheme = GamepadTheme.MEDIUM_DARK
     VirtualGamepadTheme(darkTheme = true) {
         Box(modifier = Modifier.size(200.dp), contentAlignment = Alignment.Center) {

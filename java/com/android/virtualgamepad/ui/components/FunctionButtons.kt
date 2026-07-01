@@ -92,7 +92,7 @@ private const val DIALOG_STATE_STYLE = 2
 private const val DIALOG_STATE_HIDE_CONFIRM = 3
 
 @Composable
-fun FunctionButtons(
+internal fun FunctionButtons(
     modifier: Modifier = Modifier,
     onGamepadStyleChanged: (GamepadStyle) -> Unit,
     onGamepadHapticsChanged: (Boolean) -> Unit,
@@ -164,7 +164,7 @@ fun FunctionButtons(
 }
 
 @Composable
-fun GamepadStyleDialog(
+internal fun GamepadStyleDialog(
     gamepadTheme: GamepadTheme,
     onGamepadStyleChanged: (GamepadStyle) -> Unit,
     onGamepadSizeChanged: (GamepadSize) -> Unit,
@@ -213,7 +213,7 @@ fun GamepadStyleDialog(
 }
 
 @Composable
-fun GamepadSettingsDialog(
+internal fun GamepadSettingsDialog(
     gamepadTheme: GamepadTheme,
     onGamepadStyleRequest: () -> Unit,
     onGamepadHideRequest: () -> Unit,
@@ -343,7 +343,7 @@ fun GamepadSettingsDialog(
 }
 
 @Composable
-fun GamepadHideConfirmDialog(
+internal fun GamepadHideConfirmDialog(
     gamepadTheme: GamepadTheme,
     onGamepadDismissed: (Boolean) -> Unit,
     onDismissRequest: () -> Unit,
@@ -415,7 +415,7 @@ internal fun DialogSubtitle(gamepadTheme: GamepadTheme, text: String) {
 }
 
 @Composable
-fun GamepadStyleSelector(
+internal fun GamepadStyleSelector(
     modifier: Modifier = Modifier,
     gamepadTheme: GamepadTheme,
     onGamepadStyleSelected: (GamepadStyle) -> Unit,
@@ -441,7 +441,7 @@ fun GamepadStyleSelector(
 }
 
 @Composable
-fun GamepadSizeSelector(
+internal fun GamepadSizeSelector(
     modifier: Modifier = Modifier,
     gamepadTheme: GamepadTheme,
     onGamepadSizeSelected: (GamepadSize) -> Unit,
@@ -467,7 +467,7 @@ fun GamepadSizeSelector(
 }
 
 @Composable
-fun GamepadColorThemeSelector(
+internal fun GamepadColorThemeSelector(
     modifier: Modifier = Modifier,
     gamepadTheme: GamepadTheme,
     onGamepadColorThemeSelected: (GamepadColorTheme) -> Unit,
@@ -485,7 +485,7 @@ fun GamepadColorThemeSelector(
 }
 
 @Composable
-fun GamepadDropdownMenu(
+internal fun GamepadDropdownMenu(
     modifier: Modifier = Modifier,
     gamepadTheme: GamepadTheme,
     onItemSelected: (Int) -> Unit,
@@ -551,7 +551,7 @@ fun GamepadDropdownMenu(
 }
 
 @Composable
-fun ThemeSelectionRow(
+internal fun ThemeSelectionRow(
     modifier: Modifier = Modifier,
     gamepadTheme: GamepadTheme,
     onOptionSelected: (Int) -> Unit,
@@ -595,7 +595,7 @@ fun ThemeSelectionRow(
 
 @Preview(showBackground = true, widthDp = 300, heightDp = 70)
 @Composable
-fun FunctionButtonsPreview() {
+internal fun FunctionButtonsPreview() {
     VirtualGamepadTheme {
         FunctionButtons(
             Modifier.width(300.dp).height(70.dp),

@@ -103,7 +103,7 @@ class GamepadActivity : ComponentActivity(), InputManager.InputDeviceListener {
         window.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
     }
 
-    fun isSystemInDarkTheme(): Boolean {
+    internal fun isSystemInDarkTheme(): Boolean {
         val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         return currentNightMode == Configuration.UI_MODE_NIGHT_YES
     }
@@ -131,7 +131,7 @@ class GamepadActivity : ComponentActivity(), InputManager.InputDeviceListener {
         logGamepadStop()
     }
 
-    fun dismissGamepad(alwaysHide: Boolean) {
+    internal fun dismissGamepad(alwaysHide: Boolean) {
         callerPackageName?.let { pkg ->
             setUserOption(pkg, PackageManager.VIRTUAL_GAMEPAD_USER_OPTION_OPT_OUT)
             if (!alwaysHide) {
@@ -152,7 +152,7 @@ class GamepadActivity : ComponentActivity(), InputManager.InputDeviceListener {
         AppGlobals.getPackageManager().setVirtualGamepadUserOption(packageName, userId, option)
     }
 
-    fun isGamepadDismissed(): Boolean =
+    internal fun isGamepadDismissed(): Boolean =
         callerPackageName != null &&
             AppGlobals.getPackageManager().getVirtualGamepadUserOption(callerPackageName, userId) ==
                 PackageManager.VIRTUAL_GAMEPAD_USER_OPTION_OPT_OUT

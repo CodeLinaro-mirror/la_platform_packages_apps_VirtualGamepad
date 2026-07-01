@@ -22,17 +22,17 @@ import android.view.View
 object Haptics {
     var enabled = true
 
-    fun onPressed(view: View) {
+    internal fun onPressed(view: View) {
         if (!enabled) return
         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_PRESS)
     }
 
-    fun onReleased(view: View) {
+    internal fun onReleased(view: View) {
         if (!enabled) return
         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_RELEASE)
     }
 
-    fun startBoundaryVibration(view: View) {
+    internal fun startBoundaryVibration(view: View) {
         if (!enabled) return
         view.performHapticFeedback(HapticFeedbackConstants.SEGMENT_FREQUENT_TICK)
     }

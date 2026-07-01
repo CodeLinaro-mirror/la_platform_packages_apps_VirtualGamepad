@@ -28,7 +28,7 @@ import androidx.compose.ui.graphics.Brush
 import com.android.virtualgamepad.ui.LocalGamepadTheme
 
 @Composable
-fun GamepadBackground() {
+internal fun GamepadBackground() {
 
     val theme = LocalGamepadTheme.current
 

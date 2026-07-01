@@ -62,12 +62,12 @@ private enum class JoystickType {
 }
 
 @Composable
-fun LeftJoystick(modifier: Modifier = Modifier) {
+internal fun LeftJoystick(modifier: Modifier = Modifier) {
     Joystick(modifier = modifier, joystickType = JoystickType.JOYSTICK_LEFT)
 }
 
 @Composable
-fun RightJoystick(modifier: Modifier = Modifier) {
+internal fun RightJoystick(modifier: Modifier = Modifier) {
     Joystick(modifier = modifier, joystickType = JoystickType.JOYSTICK_RIGHT)
 }
 
@@ -319,6 +319,6 @@ private fun Joystick(modifier: Modifier = Modifier, joystickType: JoystickType) 
 
 @Preview(showBackground = true, widthDp = 161, heightDp = 161)
 @Composable
-fun JoystickPreview() {
+internal fun JoystickPreview() {
     VirtualGamepadTheme { LeftJoystick() }
 }

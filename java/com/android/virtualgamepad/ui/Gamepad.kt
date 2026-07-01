@@ -104,7 +104,7 @@ fun Gamepad(
 }
 
 @Composable
-fun FunctionButtonPanel(
+internal fun FunctionButtonPanel(
     modifier: Modifier,
     onGamepadThemeChanged: (GamepadTheme) -> Unit = { _ -> },
     onGamepadDismissed: (Boolean) -> Unit = {},
@@ -132,7 +132,7 @@ fun FunctionButtonPanel(
 
 /** Left control panel: dpad, L1, L2, L3, and left thumb stick */
 @Composable
-fun LeftControlPanel(modifier: Modifier) {
+internal fun LeftControlPanel(modifier: Modifier) {
 
     val gamepadTheme = LocalGamepadTheme.current
 
@@ -190,7 +190,7 @@ fun LeftControlPanel(modifier: Modifier) {
 
 /** Right control panel: face buttons, R1, R2, R3, and right thumb stick. */
 @Composable
-fun RightControlPanel(modifier: Modifier) {
+internal fun RightControlPanel(modifier: Modifier) {
 
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val gamepadTheme = LocalGamepadTheme.current
@@ -241,42 +241,42 @@ fun RightControlPanel(modifier: Modifier) {
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
-fun GamepadPreviewLargeLight() {
+internal fun GamepadPreviewLargeLight() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.LARGE_LIGHT) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
-fun GamepadPreviewLargeDark() {
+internal fun GamepadPreviewLargeDark() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.LARGE_DARK) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
-fun GamepadPreviewMediumLight() {
+internal fun GamepadPreviewMediumLight() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.MEDIUM_LIGHT) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
-fun GamepadPreviewMediumDark() {
+internal fun GamepadPreviewMediumDark() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.MEDIUM_DARK) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
-fun GamepadPreviewSmallLight() {
+internal fun GamepadPreviewSmallLight() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.SMALL_LIGHT) }
 }
 
 @Preview(showBackground = true, widthDp = 884, heightDp = 426)
 @Composable
-fun GamepadPreviewSmallDark() {
+internal fun GamepadPreviewSmallDark() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.SMALL_DARK) }
 }
 
 @Preview(showBackground = true, widthDp = 600, heightDp = 300)
 @Composable
-fun GamepadPreviewLargeLightOnSmallerDisplay() {
+internal fun GamepadPreviewLargeLightOnSmallerDisplay() {
     VirtualGamepadTheme { Gamepad(theme = GamepadTheme.SMALL_LIGHT) }
 }
