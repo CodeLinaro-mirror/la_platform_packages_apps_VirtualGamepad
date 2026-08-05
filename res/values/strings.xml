@@ -73,6 +73,14 @@
     <string name="state_joystick_centered">Centered</string>
     <string name="state_joystick_moved">Moved</string>
 
+    <!-- Accessibility labels for game buttons -->
+    <string name="action_button_hold_template">Hold %1$s</string>
+    <string name="action_button_release_template">Release %1$s</string>
+
+    <!-- Game button state descriptions -->
+    <string name="state_button_unpressed">Unpressed</string>
+    <string name="state_button_pressed">Pressed</string>
+
     <!-- Description for game button A. Used with accessibility. -->
     <string name="description_game_button_a">A Button</string>
     <!-- Description for game button B. Used with accessibility. -->
