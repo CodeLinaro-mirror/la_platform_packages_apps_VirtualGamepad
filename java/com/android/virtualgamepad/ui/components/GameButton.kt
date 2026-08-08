@@ -29,8 +29,10 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.input.pointer.pointerInput
@@ -38,11 +40,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import com.android.virtualgamepad.LocalGamepadState
+import com.android.virtualgamepad.R
 import com.android.virtualgamepad.model.GameButtonType
 import com.android.virtualgamepad.ui.LocalGamepadTheme
 import com.android.virtualgamepad.ui.LocalLayoutEditor
@@ -57,6 +64,7 @@ internal fun GamePadButton(
     @StringRes descriptionRes: Int,
     key: String,
     modifier: Modifier = Modifier,
+    supportHold: Boolean = true,
     onButtonDown: () -> Unit = {},
     onButtonUp: () -> Unit = {},
     onClick: () -> Unit = {},
@@ -75,7 +83,9 @@ internal fun GamePadButton(
     // Handle pressed state
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
-    if (isPressed) {
+    var isHeld by remember { mutableStateOf(false) }
+    val isDepressed = isPressed || isHeld
+    if (isDepressed) {
         if (!moving && !resizing) {
             onButtonDown()
         }
@@ -119,24 +129,50 @@ internal fun GamePadButton(
     }
     // End of layout editor logic
     val description = stringResource(descriptionRes)
+    val holdActionLabel = stringResource(R.string.action_button_hold_template, description)
+    val releaseActionLabel = stringResource(R.string.action_button_release_template, description)
+    val statePressed = stringResource(R.string.state_button_pressed)
+    val stateUnpressed = stringResource(R.string.state_button_unpressed)
+    val customActionsList =
+        remember(holdActionLabel) {
+            listOf(
+                CustomAccessibilityAction(label = holdActionLabel) {
+                    isHeld = true
+                    true
+                }
+            )
+        }
     Box(
         modifier =
             updatedModifier
-                .semantics { role = Role.Button }
+                .semantics {
+                    role = Role.Button
+                    if (supportHold) {
+                        stateDescription = if (isDepressed) statePressed else stateUnpressed
+                        if (!isHeld) {
+                            customActions = customActionsList
+                        }
+                    }
+                }
                 .clickable(
                     interactionSource = interactionSource,
                     indication = null,
+                    onClickLabel = if (supportHold && isHeld) releaseActionLabel else null,
                     onClick = {
-                        onClick()
-                        if (!isPressed) {
-                            onNonPressingClick()
+                        if (supportHold && isHeld) {
+                            isHeld = false
+                        } else {
+                            onClick()
+                            if (!isPressed) {
+                                onNonPressingClick()
+                            }
                         }
                     },
                 )
     ) {
         Image(
             modifier = Modifier.fillMaxSize(),
-            painter = painterResource(if (isPressed) pressedButtonRes else buttonRes),
+            painter = painterResource(if (isDepressed) pressedButtonRes else buttonRes),
             contentDescription = description,
         )
     }
@@ -199,6 +235,7 @@ internal fun SettingsButton(modifier: Modifier = Modifier, onClick: () -> Unit) 
         descriptionRes = descriptionRes,
         key = "Settings",
         modifier = modifier,
+        supportHold = false,
         onButtonDown = {},
         onButtonUp = {},
         onClick = onClick,
