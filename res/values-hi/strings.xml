@@ -46,6 +46,10 @@
     <string name="action_joystick_reset_template" msgid="2499677048006875698">"%1$s को बीच में रखें"</string>
     <string name="state_joystick_centered" msgid="8662951067258244582">"बीच में है"</string>
     <string name="state_joystick_moved" msgid="2123228054601972189">"मूव किया गया"</string>
+    <string name="action_button_hold_template" msgid="6436716091763427062">"%1$s को दबाए रखें"</string>
+    <string name="action_button_release_template" msgid="4528440413201306395">"%1$s को छोड़ें"</string>
+    <string name="state_button_unpressed" msgid="921654954141054240">"नहीं दबाया हुआ है"</string>
+    <string name="state_button_pressed" msgid="7266375607995407043">"दबाया हुआ है"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"A बटन"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"B बटन"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"X बटन"</string>

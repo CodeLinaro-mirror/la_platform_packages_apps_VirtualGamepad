@@ -46,6 +46,10 @@
     <string name="action_joystick_reset_template" msgid="2499677048006875698">"%1$s 가운데 맞춤"</string>
     <string name="state_joystick_centered" msgid="8662951067258244582">"가운데 맞춤"</string>
     <string name="state_joystick_moved" msgid="2123228054601972189">"이동됨"</string>
+    <string name="action_button_hold_template" msgid="6436716091763427062">"%1$s 길게 누르기"</string>
+    <string name="action_button_release_template" msgid="4528440413201306395">"%1$s에서 떼기"</string>
+    <string name="state_button_unpressed" msgid="921654954141054240">"누르지 않음"</string>
+    <string name="state_button_pressed" msgid="7266375607995407043">"누름"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"A 버튼"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"B 버튼"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"X 버튼"</string>
