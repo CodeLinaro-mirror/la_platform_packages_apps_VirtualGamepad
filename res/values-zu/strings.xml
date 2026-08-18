@@ -52,6 +52,10 @@
     <skip />
     <string name="state_joystick_centered" msgid="8662951067258244582">"Maphakathi"</string>
     <string name="state_joystick_moved" msgid="2123228054601972189">"Kuhanjisiwe"</string>
+    <string name="action_button_hold_template" msgid="6436716091763427062">"Bamba i-%1$s"</string>
+    <string name="action_button_release_template" msgid="4528440413201306395">"Khipha i-%1$s"</string>
+    <string name="state_button_unpressed" msgid="921654954141054240">"Akucindezelwe"</string>
+    <string name="state_button_pressed" msgid="7266375607995407043">"Icindezelwe"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"Inkinobho ethi A"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"Inkinobho ethi B"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"Inkinobho ethi X"</string>

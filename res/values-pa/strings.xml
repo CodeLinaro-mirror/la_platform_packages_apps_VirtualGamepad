@@ -46,6 +46,10 @@
     <string name="action_joystick_reset_template" msgid="2499677048006875698">"ਵਿਚਕਾਰ %1$s"</string>
     <string name="state_joystick_centered" msgid="8662951067258244582">"ਵਿਚਕਾਰ ਕੀਤਾ ਗਿਆ"</string>
     <string name="state_joystick_moved" msgid="2123228054601972189">"ਜਗ੍ਹਾ ਬਦਲੀ ਗਈ"</string>
+    <string name="action_button_hold_template" msgid="6436716091763427062">"%1$s ਨੂੰ ਦਬਾਈ ਰੱਖੋ"</string>
+    <string name="action_button_release_template" msgid="4528440413201306395">"%1$s ਨੂੰ ਛੱਡੋ"</string>
+    <string name="state_button_unpressed" msgid="921654954141054240">"ਦਬਾਇਆ ਨਹੀਂ ਹੋਇਆ"</string>
+    <string name="state_button_pressed" msgid="7266375607995407043">"ਦਬਾਇਆ ਹੋਇਆ ਹੈ"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"A ਬਟਨ"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"B ਬਟਨ"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"X ਬਟਨ"</string>

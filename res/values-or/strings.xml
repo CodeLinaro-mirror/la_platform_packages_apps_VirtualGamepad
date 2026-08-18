@@ -46,6 +46,10 @@
     <string name="action_joystick_reset_template" msgid="2499677048006875698">"%1$sକୁ କେନ୍ଦ୍ରରେ ରଖନ୍ତୁ"</string>
     <string name="state_joystick_centered" msgid="8662951067258244582">"କେନ୍ଦ୍ରରେ ଅଛି"</string>
     <string name="state_joystick_moved" msgid="2123228054601972189">"ମୁଭ କରାଯାଇଛି"</string>
+    <string name="action_button_hold_template" msgid="6436716091763427062">"%1$sକୁ ହୋଲ୍ଡ କରନ୍ତୁ"</string>
+    <string name="action_button_release_template" msgid="4528440413201306395">"%1$sକୁ ରିଲିଜ କରନ୍ତୁ"</string>
+    <string name="state_button_unpressed" msgid="921654954141054240">"ଦବାଯାଇନାହିଁ"</string>
+    <string name="state_button_pressed" msgid="7266375607995407043">"ଦବାଯାଇଛି"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"A ବଟନ"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"B ବଟନ"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"X ବଟନ"</string>

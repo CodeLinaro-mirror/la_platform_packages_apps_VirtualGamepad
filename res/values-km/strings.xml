@@ -46,6 +46,10 @@
     <string name="action_joystick_reset_template" msgid="2499677048006875698">"ដាក់ %1$s ឱ្យនៅកណ្ដាល"</string>
     <string name="state_joystick_centered" msgid="8662951067258244582">"បានដាក់​ឱ្យ​នៅ​កណ្ដាល"</string>
     <string name="state_joystick_moved" msgid="2123228054601972189">"បានផ្លាស់ទី"</string>
+    <string name="action_button_hold_template" msgid="6436716091763427062">"ចុច %1$s ឱ្យជាប់"</string>
+    <string name="action_button_release_template" msgid="4528440413201306395">"ព្រលែង %1$s"</string>
+    <string name="state_button_unpressed" msgid="921654954141054240">"មិនបានចុច"</string>
+    <string name="state_button_pressed" msgid="7266375607995407043">"បានចុច"</string>
     <string name="description_game_button_a" msgid="565020166602556927">"ប៊ូតុង A"</string>
     <string name="description_game_button_b" msgid="2334214701613606265">"ប៊ូតុង B"</string>
     <string name="description_game_button_x" msgid="646518634176999799">"ប៊ូតុង X"</string>
